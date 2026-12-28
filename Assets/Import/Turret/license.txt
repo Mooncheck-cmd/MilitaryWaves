@@ -1,0 +1,8 @@
+Model Information:
+* title:	Turret Scifi
+* source:	https://sketchfab.com/3d-models/turret-scifi-e4deff440fd44913bb44072def5a473b
+* author:	Badge (https://sketchfab.com/badge3dart)
+
+Model License:
+* license type:	SKETCHFAB Standard (https://sketchfab.com/licenses)
+* requirements:	Under basic restrictions, use worldwide, on all types of media, commercially or not, and in all types of derivative works
