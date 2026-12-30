@@ -6,8 +6,11 @@ public sealed class PlayerDataManager : MonoBehaviour
 {
     public const int PlayerCount = 4;
     public const int MaximumUnits = 6;
+    public const int MaximumMiners = 6;
+    public const int MaximumMinerLevel = 6;
 
     private const string SaveKey = "MilitaryWaves.PlayerProfiles.v1";
+    private const int StartingGold = 200;
     private static readonly string[] CameraNames =
     {
         "Camera(3)",
@@ -125,7 +128,7 @@ public sealed class PlayerDataManager : MonoBehaviour
         }
 
         players[playerNumber].SetMoney(current + amount);
-        SaveAndNotify(playerNumber);
+        NotifyChanged(playerNumber);
         return true;
     }
 
@@ -139,7 +142,7 @@ public sealed class PlayerDataManager : MonoBehaviour
         }
 
         players[playerNumber].SetMoney(current - amount);
-        SaveAndNotify(playerNumber);
+        NotifyChanged(playerNumber);
         return true;
     }
 
@@ -153,7 +156,7 @@ public sealed class PlayerDataManager : MonoBehaviour
         }
 
         players[playerNumber].SetUnits(current + amount);
-        SaveAndNotify(playerNumber);
+        NotifyChanged(playerNumber);
         return true;
     }
 
@@ -167,12 +170,65 @@ public sealed class PlayerDataManager : MonoBehaviour
         }
 
         players[playerNumber].SetUnits(current - amount);
-        SaveAndNotify(playerNumber);
+        NotifyChanged(playerNumber);
+        return true;
+    }
+
+    public int GetMinerLevel(int playerNumber, int minerIndex)
+    {
+        ValidatePlayerNumber(playerNumber);
+        ValidateMinerIndex(minerIndex);
+        return players[playerNumber].GetMinerLevel(minerIndex);
+    }
+
+    public bool SetMinerLevel(int playerNumber, int minerIndex, int level)
+    {
+        ValidatePlayerNumber(playerNumber);
+        ValidateMinerIndex(minerIndex);
+        if (level < 0 || level > MaximumMinerLevel)
+        {
+            return false;
+        }
+
+        if (players[playerNumber].GetMinerLevel(minerIndex) == level)
+        {
+            return true;
+        }
+
+        players[playerNumber].SetMinerLevel(minerIndex, level);
+        NotifyChanged(playerNumber);
+        return true;
+    }
+
+    public bool TryUpdateMiner(int playerNumber, int minerIndex, int moneyDelta, int level)
+    {
+        ValidatePlayerNumber(playerNumber);
+        ValidateMinerIndex(minerIndex);
+        if (level < 0 || level > MaximumMinerLevel)
+        {
+            return false;
+        }
+
+        var currentMoney = players[playerNumber].Money;
+        var updatedMoney = (long)currentMoney + moneyDelta;
+        if (updatedMoney < 0 || updatedMoney > int.MaxValue)
+        {
+            return false;
+        }
+
+        players[playerNumber].SetMoney((int)updatedMoney);
+        players[playerNumber].SetMinerLevel(minerIndex, level);
+        NotifyChanged(playerNumber);
         return true;
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        if (scene.name == "TestMap")
+        {
+            ResetGameProgress();
+        }
+
         BindCameras(scene);
     }
 
@@ -221,10 +277,11 @@ public sealed class PlayerDataManager : MonoBehaviour
                 ? savedData.players[index]
                 : null;
 
-            players[index] = saved ?? new PlayerProfileData(index, "Не выбрана", CameraNames[index], BaseSpawnNames[index], 0, 0);
+            players[index] = saved ?? new PlayerProfileData(index, "Не выбрана", CameraNames[index], BaseSpawnNames[index], StartingGold, 0);
             players[index].SetNation(players[index].Nation);
             players[index].SetMoney(players[index].Money);
             players[index].SetUnits(players[index].Units);
+            players[index].EnsureMinerProgress();
 
             var cameraIndex = Array.IndexOf(CameraNames, players[index].CameraName);
             if (cameraIndex < 0)
@@ -239,6 +296,7 @@ public sealed class PlayerDataManager : MonoBehaviour
         }
 
         EnsureUniqueCameraAssignments();
+        ResetGameProgress();
         SaveProfiles();
     }
 
@@ -266,7 +324,20 @@ public sealed class PlayerDataManager : MonoBehaviour
     private void SaveAndNotify(int playerNumber)
     {
         SaveProfiles();
+        NotifyChanged(playerNumber);
+    }
+
+    private void NotifyChanged(int playerNumber)
+    {
         PlayerProfileChanged?.Invoke(players[playerNumber]);
+    }
+
+    private void ResetGameProgress()
+    {
+        foreach (var player in players)
+        {
+            player.ResetGameProgress(StartingGold);
+        }
     }
 
     private void SaveProfiles()
@@ -276,7 +347,22 @@ public sealed class PlayerDataManager : MonoBehaviour
             return;
         }
 
-        PlayerPrefs.SetString(SaveKey, JsonUtility.ToJson(new PlayerProfilesSaveData { players = players }));
+        var savedProfiles = new PlayerProfileData[players.Length];
+        for (var index = 0; index < players.Length; index++)
+        {
+            var player = players[index];
+            var savedProfile = new PlayerProfileData(
+                player.PlayerNumber,
+                player.Nation,
+                player.CameraName,
+                player.BaseSpawnName,
+                StartingGold,
+                0);
+            savedProfile.EnsureMinerProgress();
+            savedProfiles[index] = savedProfile;
+        }
+
+        PlayerPrefs.SetString(SaveKey, JsonUtility.ToJson(new PlayerProfilesSaveData { players = savedProfiles }));
         PlayerPrefs.Save();
     }
 
@@ -285,6 +371,14 @@ public sealed class PlayerDataManager : MonoBehaviour
         if (playerNumber < 0 || playerNumber >= PlayerCount)
         {
             throw new ArgumentOutOfRangeException(nameof(playerNumber));
+        }
+    }
+
+    private static void ValidateMinerIndex(int minerIndex)
+    {
+        if (minerIndex < 0 || minerIndex >= MaximumMiners)
+        {
+            throw new ArgumentOutOfRangeException(nameof(minerIndex));
         }
     }
 }

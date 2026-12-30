@@ -18,6 +18,7 @@ public sealed class ExpandableSlotsUI : MonoBehaviour
     private SlotVisual[] slots;
     private int openSlotIndex = -1;
     private Transform canvasTransform;
+    private Camera uiCamera;
 
     private sealed class SlotVisual
     {
@@ -32,7 +33,8 @@ public sealed class ExpandableSlotsUI : MonoBehaviour
 
     private void Awake()
     {
-        CreateCanvas();
+        uiCamera = GetComponent<Camera>();
+        CreateCanvas(uiCamera);
         slots = new SlotVisual[SlotCount];
 
         for (var index = 0; index < SlotCount; index++)
@@ -86,7 +88,7 @@ public sealed class ExpandableSlotsUI : MonoBehaviour
         return slots[slotIndex].ExtraCells[cellIndex];
     }
 
-    private void CreateCanvas()
+    private void CreateCanvas(Camera targetCamera)
     {
         var canvasObject = new GameObject(
             "Expandable Slots Canvas",
@@ -96,7 +98,9 @@ public sealed class ExpandableSlotsUI : MonoBehaviour
             typeof(GraphicRaycaster));
 
         var canvas = canvasObject.GetComponent<Canvas>();
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.renderMode = targetCamera == null ? RenderMode.ScreenSpaceOverlay : RenderMode.ScreenSpaceCamera;
+        canvas.worldCamera = targetCamera;
+        canvas.planeDistance = 1f;
         canvas.sortingOrder = 5;
 
         var scaler = canvasObject.GetComponent<CanvasScaler>();
@@ -334,9 +338,9 @@ public sealed class ExpandableSlotsUI : MonoBehaviour
         return false;
     }
 
-    private static bool ContainsPointer(RectTransform rect, Vector2 pointerPosition)
+    private bool ContainsPointer(RectTransform rect, Vector2 pointerPosition)
     {
-        return RectTransformUtility.RectangleContainsScreenPoint(rect, pointerPosition);
+        return RectTransformUtility.RectangleContainsScreenPoint(rect, pointerPosition, uiCamera);
     }
 
     private static bool TryGetPointerDown(out Vector2 pointerPosition)

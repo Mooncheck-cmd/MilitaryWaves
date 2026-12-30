@@ -8,56 +8,122 @@ public sealed class ResourceCountersUI : MonoBehaviour
     [SerializeField] private Text goldValueText;
     [SerializeField] private Text unitValueText;
 
-    private void Awake()
+    private PlayerCameraBinding cameraBinding;
+    private PlayerProfileData playerProfile;
+    private PlayerDataManager playerDataManager;
+    private Camera uiCamera;
+    private bool initialized;
+    private bool subscribed;
+
+    private void Start()
     {
-        if (goldStorage == null)
+        cameraBinding = GetComponent<PlayerCameraBinding>();
+        if (cameraBinding != null)
         {
-            goldStorage = GetComponent<GoldStorage>();
+            uiCamera = GetComponent<Camera>();
+            playerDataManager = PlayerDataManager.Instance;
+            playerProfile = cameraBinding.Profile;
+            if (uiCamera == null || playerDataManager == null || playerProfile == null)
+            {
+                Debug.LogError("Player resource counters require a bound player camera and PlayerDataManager.", this);
+                enabled = false;
+                return;
+            }
+        }
+        else
+        {
+            if (goldStorage == null)
+            {
+                goldStorage = GetComponent<GoldStorage>();
+            }
+
+            if (unitStorage == null)
+            {
+                unitStorage = GetComponent<UnitStorage>();
+            }
         }
 
-        if (unitStorage == null)
+        if (goldValueText == null || unitValueText == null)
         {
-            unitStorage = GetComponent<UnitStorage>();
+            CreateDefaultPanel(uiCamera);
         }
 
-        if (goldValueText == null && unitValueText == null)
-        {
-            CreateDefaultPanel();
-        }
-    }
-
-    private void OnEnable()
-    {
-        if (goldStorage == null || unitStorage == null || goldValueText == null || unitValueText == null)
+        if (playerProfile == null && (goldStorage == null || unitStorage == null))
         {
             Debug.LogError("ResourceCountersUI requires both storage components and both counter Text fields.", this);
             enabled = false;
             return;
         }
 
-        goldStorage.GoldChanged += UpdateGold;
-        unitStorage.UnitsChanged += UpdateUnits;
-        UpdateGold(goldStorage.CurrentGold);
-        UpdateUnits(unitStorage.CurrentUnits);
+        initialized = true;
+        SubscribeToChanges();
+        RefreshCounters();
     }
 
-    private void Start()
+    private void OnEnable()
     {
-        UpdateGold(goldStorage.CurrentGold);
-        UpdateUnits(unitStorage.CurrentUnits);
+        SubscribeToChanges();
     }
 
     private void OnDisable()
     {
-        if (goldStorage != null)
+        if (!subscribed)
         {
-            goldStorage.GoldChanged -= UpdateGold;
+            return;
         }
 
-        if (unitStorage != null)
+        if (playerProfile != null)
         {
+            playerDataManager.PlayerProfileChanged -= OnPlayerProfileChanged;
+        }
+        else
+        {
+            goldStorage.GoldChanged -= UpdateGold;
             unitStorage.UnitsChanged -= UpdateUnits;
         }
+
+        subscribed = false;
+    }
+
+    private void SubscribeToChanges()
+    {
+        if (!initialized || subscribed)
+        {
+            return;
+        }
+
+        if (playerProfile != null)
+        {
+            playerDataManager.PlayerProfileChanged += OnPlayerProfileChanged;
+        }
+        else
+        {
+            goldStorage.GoldChanged += UpdateGold;
+            unitStorage.UnitsChanged += UpdateUnits;
+        }
+
+        subscribed = true;
+    }
+
+    private void OnPlayerProfileChanged(PlayerProfileData changedProfile)
+    {
+        if (changedProfile != null && changedProfile.PlayerNumber == playerProfile.PlayerNumber)
+        {
+            RefreshCounters();
+        }
+    }
+
+    private void RefreshCounters()
+    {
+        if (playerProfile != null)
+        {
+            UpdateGold(playerProfile.Money);
+            unitValueText.text = $"{playerProfile.Units}/{playerProfile.MaximumUnits}";
+            return;
+        }
+
+        UpdateGold(goldStorage.CurrentGold);
+        UpdateUnits(unitStorage.CurrentUnits);
     }
 
     private void UpdateGold(int amount)
@@ -70,7 +136,7 @@ public sealed class ResourceCountersUI : MonoBehaviour
         unitValueText.text = $"{amount}/{unitStorage.MaxUnits}";
     }
 
-    private void CreateDefaultPanel()
+    private void CreateDefaultPanel(Camera targetCamera)
     {
         var canvasObject = new GameObject(
             "Resource HUD Canvas",
@@ -80,7 +146,9 @@ public sealed class ResourceCountersUI : MonoBehaviour
             typeof(GraphicRaycaster));
 
         var canvas = canvasObject.GetComponent<Canvas>();
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.renderMode = targetCamera == null ? RenderMode.ScreenSpaceOverlay : RenderMode.ScreenSpaceCamera;
+        canvas.worldCamera = targetCamera;
+        canvas.planeDistance = 1f;
         canvas.sortingOrder = 10;
 
         var scaler = canvasObject.GetComponent<CanvasScaler>();
@@ -96,11 +164,11 @@ public sealed class ResourceCountersUI : MonoBehaviour
         panelObject.transform.SetParent(canvasObject.transform, false);
 
         var panelRect = panelObject.GetComponent<RectTransform>();
-        panelRect.anchorMin = new Vector2(1, 0.5f);
-        panelRect.anchorMax = new Vector2(1, 0.5f);
-        panelRect.pivot = new Vector2(1, 0.5f);
+        panelRect.anchorMin = new Vector2(1, 0);
+        panelRect.anchorMax = new Vector2(1, 0);
+        panelRect.pivot = new Vector2(1, 0);
         panelRect.sizeDelta = new Vector2(210, 100);
-        panelRect.anchoredPosition = new Vector2(-24, 0);
+        panelRect.anchoredPosition = new Vector2(-24, 24);
 
         var panelImage = panelObject.GetComponent<Image>();
         panelImage.color = new Color(0.055f, 0.075f, 0.1f, 0.92f);
