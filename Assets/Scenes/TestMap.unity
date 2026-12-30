@@ -1525,7 +1525,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack (2)
+      value: Oil Pumpjack (3)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1597,7 +1597,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d823995f9b743f9a52a4e011f3024fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MinerProducer
-  displayName: "\u0414\u043E\u0431\u044B\u0442\u0447\u0438\u043A 4"
+  displayName: "\u0414\u043E\u0431\u044B\u0442\u0447\u0438\u043A 3"
   purchasePrice: 500
   upgradePrice: 300
   incomePerDelivery: 50
@@ -1605,6 +1605,11 @@ MonoBehaviour:
   animationStateName: 
   legacyAnimation: {fileID: 0}
   legacyAnimationClip: {fileID: 0}
+--- !u!1 &57875553 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
+  m_PrefabInstance: {fileID: 1727585158}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &65479444
 GameObject:
   m_ObjectHideFlags: 0
@@ -1717,6 +1722,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1843948416}
   m_LocalEulerAnglesHint: {x: 0, y: 180.162, z: 0}
+--- !u!1 &65554843 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
+  m_PrefabInstance: {fileID: 1053471612}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &67102584
 GameObject:
   m_ObjectHideFlags: 0
@@ -1926,12 +1936,12 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1532540053}
-  - {fileID: 701068059}
-  - {fileID: 1538022569}
-  - {fileID: 822589753}
   - {fileID: 333403175}
+  - {fileID: 822589753}
+  - {fileID: 1538022569}
+  - {fileID: 701068059}
   - {fileID: 870026545}
+  - {fileID: 1532540053}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &81289626
@@ -3231,12 +3241,12 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 815155350}
-  - {fileID: 183435655}
-  - {fileID: 839386085}
-  - {fileID: 1053471613}
   - {fileID: 1474143174}
+  - {fileID: 1053471613}
+  - {fileID: 839386085}
+  - {fileID: 183435655}
   - {fileID: 939531257}
+  - {fileID: 815155350}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &183435654
@@ -3305,11 +3315,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack (19)
+      value: Oil Pumpjack (4)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.y
@@ -3350,7 +3360,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1849480305}
   m_SourcePrefab: {fileID: -5645937942226959685, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
 --- !u!4 &183435655 stripped
 Transform:
@@ -4639,7 +4652,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack (8)
+      value: Oil Pumpjack (4)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4684,7 +4697,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1089206879}
   m_SourcePrefab: {fileID: -5645937942226959685, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
 --- !u!4 &240485857 stripped
 Transform:
@@ -5256,8 +5272,8 @@ Transform:
   m_Children:
   - {fileID: 472503649}
   - {fileID: 1410410509}
-  - {fileID: 1618531088}
   - {fileID: 46869946}
+  - {fileID: 1618531088}
   - {fileID: 804845503}
   - {fileID: 442142299}
   m_Father: {fileID: 0}
@@ -6968,7 +6984,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack (16)
+      value: Oil Pumpjack (1)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
@@ -7013,7 +7029,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 509765609}
   m_SourcePrefab: {fileID: -5645937942226959685, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
 --- !u!4 &333403175 stripped
 Transform:
@@ -7200,6 +7219,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 341928071}
   m_Mesh: {fileID: 718463284307731017, guid: b1a393c6eab7e9e4d99132a8054d9890, type: 3}
+--- !u!1 &348349690 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
+  m_PrefabInstance: {fileID: 1474143173}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &352273585
 GameObject:
   m_ObjectHideFlags: 0
@@ -9255,7 +9279,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack (5)
+      value: Oil Pumpjack (6)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
@@ -9780,7 +9804,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack
+      value: Oil Pumpjack(1)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
@@ -10384,6 +10408,31 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 502944477}
   m_Mesh: {fileID: 4432290272158836420, guid: b1a393c6eab7e9e4d99132a8054d9890, type: 3}
+--- !u!1 &509765607 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
+  m_PrefabInstance: {fileID: 333403174}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &509765609
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 509765607}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d823995f9b743f9a52a4e011f3024fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MinerProducer
+  displayName: "\u0414\u043E\u0431\u044B\u0442\u0447\u0438\u043A 1"
+  purchasePrice: 500
+  upgradePrice: 300
+  incomePerDelivery: 50
+  animator: {fileID: 0}
+  animationStateName: 
+  legacyAnimation: {fileID: 0}
+  legacyAnimationClip: {fileID: 0}
 --- !u!1 &511482310
 GameObject:
   m_ObjectHideFlags: 0
@@ -12268,6 +12317,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 600462071}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &607818462 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
+  m_PrefabInstance: {fileID: 681490577}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &609446635
 GameObject:
   m_ObjectHideFlags: 0
@@ -13340,7 +13394,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack (10)
+      value: Oil Pumpjack (6)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
@@ -13385,13 +13439,36 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 681490580}
   m_SourcePrefab: {fileID: -5645937942226959685, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
 --- !u!4 &681490578 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
   m_PrefabInstance: {fileID: 681490577}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &681490580
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 607818462}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d823995f9b743f9a52a4e011f3024fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MinerProducer
+  displayName: "\u0414\u043E\u0431\u044B\u0442\u0447\u0438\u043A 6"
+  purchasePrice: 500
+  upgradePrice: 300
+  incomePerDelivery: 50
+  animator: {fileID: 0}
+  animationStateName: 
+  legacyAnimation: {fileID: 0}
+  legacyAnimationClip: {fileID: 0}
 --- !u!1 &681912827
 GameObject:
   m_ObjectHideFlags: 0
@@ -14088,11 +14165,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack (13)
+      value: Oil Pumpjack (4)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.y
@@ -14133,7 +14210,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1964455927}
   m_SourcePrefab: {fileID: -5645937942226959685, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
 --- !u!4 &701068059 stripped
 Transform:
@@ -16507,7 +16587,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack (4)
+      value: Oil Pumpjack (5)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
@@ -16872,6 +16952,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1843948416}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+--- !u!1 &814767372 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
+  m_PrefabInstance: {fileID: 1532540052}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &815155349
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16938,7 +17023,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack (18)
+      value: Oil Pumpjack (6)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
@@ -16983,7 +17068,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1455057838}
   m_SourcePrefab: {fileID: -5645937942226959685, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
 --- !u!4 &815155350 stripped
 Transform:
@@ -17056,11 +17144,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack (15)
+      value: Oil Pumpjack (2)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.y
@@ -17101,7 +17189,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1193567713}
   m_SourcePrefab: {fileID: -5645937942226959685, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
 --- !u!4 &822589753 stripped
 Transform:
@@ -17584,7 +17675,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack (20)
+      value: Oil Pumpjack (3)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
@@ -17629,7 +17720,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1457264411}
   m_SourcePrefab: {fileID: -5645937942226959685, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
 --- !u!4 &839386085 stripped
 Transform:
@@ -18242,7 +18336,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack (17)
+      value: Oil Pumpjack (5)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
@@ -18287,7 +18381,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1798374748}
   m_SourcePrefab: {fileID: -5645937942226959685, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
 --- !u!4 &870026545 stripped
 Transform:
@@ -19933,7 +20030,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack (23)
+      value: Oil Pumpjack (5)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
@@ -19978,7 +20075,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1250098232}
   m_SourcePrefab: {fileID: -5645937942226959685, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
 --- !u!4 &939531257 stripped
 Transform:
@@ -22718,11 +22818,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack (21)
+      value: Oil Pumpjack (2)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.y
@@ -22763,13 +22863,36 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1053471615}
   m_SourcePrefab: {fileID: -5645937942226959685, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
 --- !u!4 &1053471613 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
   m_PrefabInstance: {fileID: 1053471612}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1053471615
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 65554843}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d823995f9b743f9a52a4e011f3024fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MinerProducer
+  displayName: "\u0414\u043E\u0431\u044B\u0442\u0447\u0438\u043A 2"
+  purchasePrice: 500
+  upgradePrice: 300
+  incomePerDelivery: 50
+  animator: {fileID: 0}
+  animationStateName: 
+  legacyAnimation: {fileID: 0}
+  legacyAnimationClip: {fileID: 0}
 --- !u!1 &1054198722
 GameObject:
   m_ObjectHideFlags: 0
@@ -22860,6 +22983,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1054198722}
   m_Mesh: {fileID: 4432290272158836420, guid: b1a393c6eab7e9e4d99132a8054d9890, type: 3}
+--- !u!1 &1057886661 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
+  m_PrefabInstance: {fileID: 1964158839}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1063590388
 GameObject:
   m_ObjectHideFlags: 0
@@ -23539,6 +23667,31 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1087156154}
   m_Mesh: {fileID: -1846685207833228239, guid: b1a393c6eab7e9e4d99132a8054d9890, type: 3}
+--- !u!1 &1089206877 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
+  m_PrefabInstance: {fileID: 240485856}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1089206879
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1089206877}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d823995f9b743f9a52a4e011f3024fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MinerProducer
+  displayName: "\u0414\u043E\u0431\u044B\u0442\u0447\u0438\u043A 4"
+  purchasePrice: 500
+  upgradePrice: 300
+  incomePerDelivery: 50
+  animator: {fileID: 0}
+  animationStateName: 
+  legacyAnimation: {fileID: 0}
+  legacyAnimationClip: {fileID: 0}
 --- !u!1 &1093624238
 GameObject:
   m_ObjectHideFlags: 0
@@ -26285,6 +26438,31 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1191870145}
   m_Mesh: {fileID: 4432290272158836420, guid: b1a393c6eab7e9e4d99132a8054d9890, type: 3}
+--- !u!1 &1193567711 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
+  m_PrefabInstance: {fileID: 822589752}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1193567713
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1193567711}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d823995f9b743f9a52a4e011f3024fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MinerProducer
+  displayName: "\u0414\u043E\u0431\u044B\u0442\u0447\u0438\u043A 2"
+  purchasePrice: 500
+  upgradePrice: 300
+  incomePerDelivery: 50
+  animator: {fileID: 0}
+  animationStateName: 
+  legacyAnimation: {fileID: 0}
+  legacyAnimationClip: {fileID: 0}
 --- !u!1 &1199468497
 GameObject:
   m_ObjectHideFlags: 0
@@ -27207,6 +27385,31 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1843948416}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+--- !u!1 &1250098230 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
+  m_PrefabInstance: {fileID: 939531256}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1250098232
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1250098230}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d823995f9b743f9a52a4e011f3024fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MinerProducer
+  displayName: "\u0414\u043E\u0431\u044B\u0442\u0447\u0438\u043A 5"
+  purchasePrice: 500
+  upgradePrice: 300
+  incomePerDelivery: 50
+  animator: {fileID: 0}
+  animationStateName: 
+  legacyAnimation: {fileID: 0}
+  legacyAnimationClip: {fileID: 0}
 --- !u!1 &1250850811
 GameObject:
   m_ObjectHideFlags: 0
@@ -32741,7 +32944,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack (1)
+      value: Oil Pumpjack (2)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
@@ -33411,6 +33614,56 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1434968692}
   m_Mesh: {fileID: -1846685207833228239, guid: b1a393c6eab7e9e4d99132a8054d9890, type: 3}
+--- !u!1 &1455057836 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
+  m_PrefabInstance: {fileID: 815155349}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1455057838
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1455057836}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d823995f9b743f9a52a4e011f3024fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MinerProducer
+  displayName: "\u0414\u043E\u0431\u044B\u0442\u0447\u0438\u043A 6"
+  purchasePrice: 500
+  upgradePrice: 300
+  incomePerDelivery: 50
+  animator: {fileID: 0}
+  animationStateName: 
+  legacyAnimation: {fileID: 0}
+  legacyAnimationClip: {fileID: 0}
+--- !u!1 &1457264409 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
+  m_PrefabInstance: {fileID: 839386084}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1457264411
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1457264409}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d823995f9b743f9a52a4e011f3024fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MinerProducer
+  displayName: "\u0414\u043E\u0431\u044B\u0442\u0447\u0438\u043A 3"
+  purchasePrice: 500
+  upgradePrice: 300
+  incomePerDelivery: 50
+  animator: {fileID: 0}
+  animationStateName: 
+  legacyAnimation: {fileID: 0}
+  legacyAnimationClip: {fileID: 0}
 --- !u!1 &1457542215
 GameObject:
   m_ObjectHideFlags: 0
@@ -33927,7 +34180,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack (22)
+      value: Oil Pumpjack (1)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
@@ -33972,13 +34225,36 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1474143176}
   m_SourcePrefab: {fileID: -5645937942226959685, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
 --- !u!4 &1474143174 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
   m_PrefabInstance: {fileID: 1474143173}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1474143176
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 348349690}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d823995f9b743f9a52a4e011f3024fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MinerProducer
+  displayName: "\u0414\u043E\u0431\u044B\u0442\u0447\u0438\u043A 1"
+  purchasePrice: 500
+  upgradePrice: 300
+  incomePerDelivery: 50
+  animator: {fileID: 0}
+  animationStateName: 
+  legacyAnimation: {fileID: 0}
+  legacyAnimationClip: {fileID: 0}
 --- !u!1 &1481818603
 GameObject:
   m_ObjectHideFlags: 0
@@ -34315,7 +34591,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack (6)
+      value: Oil Pumpjack (1)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
@@ -35541,7 +35817,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack (12)
+      value: Oil Pumpjack (6)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
@@ -35586,13 +35862,36 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1532540055}
   m_SourcePrefab: {fileID: -5645937942226959685, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
 --- !u!4 &1532540053 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
   m_PrefabInstance: {fileID: 1532540052}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1532540055
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 814767372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d823995f9b743f9a52a4e011f3024fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MinerProducer
+  displayName: "\u0414\u043E\u0431\u044B\u0442\u0447\u0438\u043A 6"
+  purchasePrice: 500
+  upgradePrice: 300
+  incomePerDelivery: 50
+  animator: {fileID: 0}
+  animationStateName: 
+  legacyAnimation: {fileID: 0}
+  legacyAnimationClip: {fileID: 0}
 --- !u!1 &1534092294
 GameObject:
   m_ObjectHideFlags: 0
@@ -35863,7 +36162,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack (14)
+      value: Oil Pumpjack (3)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
@@ -35908,7 +36207,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1823979009}
   m_SourcePrefab: {fileID: -5645937942226959685, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
 --- !u!4 &1538022569 stripped
 Transform:
@@ -38158,7 +38460,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack (3)
+      value: Oil Pumpjack (4)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
@@ -38230,7 +38532,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d823995f9b743f9a52a4e011f3024fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MinerProducer
-  displayName: "\u0414\u043E\u0431\u044B\u0442\u0447\u0438\u043A 3"
+  displayName: "\u0414\u043E\u0431\u044B\u0442\u0447\u0438\u043A 4"
   purchasePrice: 500
   upgradePrice: 300
   incomePerDelivery: 50
@@ -41104,7 +41406,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack (9)
+      value: Oil Pumpjack (5)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
@@ -41149,13 +41451,36 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1727585161}
   m_SourcePrefab: {fileID: -5645937942226959685, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
 --- !u!4 &1727585159 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
   m_PrefabInstance: {fileID: 1727585158}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1727585161
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 57875553}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d823995f9b743f9a52a4e011f3024fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MinerProducer
+  displayName: "\u0414\u043E\u0431\u044B\u0442\u0447\u0438\u043A 5"
+  purchasePrice: 500
+  upgradePrice: 300
+  incomePerDelivery: 50
+  animator: {fileID: 0}
+  animationStateName: 
+  legacyAnimation: {fileID: 0}
+  legacyAnimationClip: {fileID: 0}
 --- !u!1 &1728263082
 GameObject:
   m_ObjectHideFlags: 0
@@ -42626,6 +42951,31 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8897093224900880590, guid: e3a5f2dbceda2bd4e8dfa8f6818b8bb1, type: 3}
   m_PrefabInstance: {fileID: 1794381568}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1798374746 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
+  m_PrefabInstance: {fileID: 870026544}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1798374748
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1798374746}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d823995f9b743f9a52a4e011f3024fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MinerProducer
+  displayName: "\u0414\u043E\u0431\u044B\u0442\u0447\u0438\u043A 5"
+  purchasePrice: 500
+  upgradePrice: 300
+  incomePerDelivery: 50
+  animator: {fileID: 0}
+  animationStateName: 
+  legacyAnimation: {fileID: 0}
+  legacyAnimationClip: {fileID: 0}
 --- !u!1 &1798680372
 GameObject:
   m_ObjectHideFlags: 0
@@ -43100,6 +43450,36 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1820149848}
   m_Mesh: {fileID: 4432290272158836420, guid: b1a393c6eab7e9e4d99132a8054d9890, type: 3}
+--- !u!1 &1821940967 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
+  m_PrefabInstance: {fileID: 1859975754}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1823979007 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
+  m_PrefabInstance: {fileID: 1538022568}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1823979009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1823979007}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d823995f9b743f9a52a4e011f3024fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MinerProducer
+  displayName: "\u0414\u043E\u0431\u044B\u0442\u0447\u0438\u043A 3"
+  purchasePrice: 500
+  upgradePrice: 300
+  incomePerDelivery: 50
+  animator: {fileID: 0}
+  animationStateName: 
+  legacyAnimation: {fileID: 0}
+  legacyAnimationClip: {fileID: 0}
 --- !u!1 &1827223402
 GameObject:
   m_ObjectHideFlags: 0
@@ -43812,6 +44192,31 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1846668040}
   m_Mesh: {fileID: 4432290272158836420, guid: b1a393c6eab7e9e4d99132a8054d9890, type: 3}
+--- !u!1 &1849480303 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
+  m_PrefabInstance: {fileID: 183435654}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1849480305
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1849480303}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d823995f9b743f9a52a4e011f3024fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MinerProducer
+  displayName: "\u0414\u043E\u0431\u044B\u0442\u0447\u0438\u043A 4"
+  purchasePrice: 500
+  upgradePrice: 300
+  incomePerDelivery: 50
+  animator: {fileID: 0}
+  animationStateName: 
+  legacyAnimation: {fileID: 0}
+  legacyAnimationClip: {fileID: 0}
 --- !u!1 &1851403539
 GameObject:
   m_ObjectHideFlags: 0
@@ -44180,7 +44585,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack (7)
+      value: Oil Pumpjack (3)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
@@ -44225,13 +44630,36 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1859975757}
   m_SourcePrefab: {fileID: -5645937942226959685, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
 --- !u!4 &1859975755 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
   m_PrefabInstance: {fileID: 1859975754}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1859975757
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1821940967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d823995f9b743f9a52a4e011f3024fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MinerProducer
+  displayName: "\u0414\u043E\u0431\u044B\u0442\u0447\u0438\u043A 3"
+  purchasePrice: 500
+  upgradePrice: 300
+  incomePerDelivery: 50
+  animator: {fileID: 0}
+  animationStateName: 
+  legacyAnimation: {fileID: 0}
+  legacyAnimationClip: {fileID: 0}
 --- !u!1 &1860234589
 GameObject:
   m_ObjectHideFlags: 0
@@ -46402,7 +46830,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack (11)
+      value: Oil Pumpjack (2)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
@@ -46447,13 +46875,61 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1964158842}
   m_SourcePrefab: {fileID: -5645937942226959685, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
 --- !u!4 &1964158840 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
   m_PrefabInstance: {fileID: 1964158839}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1964158842
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1057886661}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d823995f9b743f9a52a4e011f3024fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MinerProducer
+  displayName: "\u0414\u043E\u0431\u044B\u0442\u0447\u0438\u043A 2"
+  purchasePrice: 500
+  upgradePrice: 300
+  incomePerDelivery: 50
+  animator: {fileID: 0}
+  animationStateName: 
+  legacyAnimation: {fileID: 0}
+  legacyAnimationClip: {fileID: 0}
+--- !u!1 &1964455925 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
+  m_PrefabInstance: {fileID: 701068058}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1964455927
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1964455925}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d823995f9b743f9a52a4e011f3024fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MinerProducer
+  displayName: "\u0414\u043E\u0431\u044B\u0442\u0447\u0438\u043A 4"
+  purchasePrice: 500
+  upgradePrice: 300
+  incomePerDelivery: 50
+  animator: {fileID: 0}
+  animationStateName: 
+  legacyAnimation: {fileID: 0}
+  legacyAnimationClip: {fileID: 0}
 --- !u!1 &1984411881
 GameObject:
   m_ObjectHideFlags: 0
