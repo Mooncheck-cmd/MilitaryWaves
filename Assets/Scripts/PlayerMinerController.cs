@@ -10,7 +10,7 @@ public sealed class PlayerMinerController : MonoBehaviour
 {
     private const float PurchasePanelIdleAlpha = 0.2f;
 
-    [Tooltip("Assign up to six MinerProducer components for this camera. Slot 1 starts unlocked.")]
+    [Tooltip("Assign up to six MinerProducer components for this camera. Empty slots are filled from miners nearest this player's base.")]
     [SerializeField] private MinerProducer[] miners = new MinerProducer[PlayerDataManager.MaximumMiners];
     [SerializeField, Range(0f, 1f)] private float sellRefundRatio = 0.5f;
 
@@ -40,12 +40,14 @@ public sealed class PlayerMinerController : MonoBehaviour
         profile = cameraBinding != null ? cameraBinding.Profile : null;
         if (profile == null || PlayerDataManager.Instance == null)
         {
+            DisableAssignedMiners();
             Debug.LogError($"Player miner controller on '{name}' has no player camera binding.", this);
             enabled = false;
             return;
         }
 
         NormalizeMinerArray();
+        FillUnassignedMiners();
         SynchronizeMiners();
         CreateInterface();
         PlayerDataManager.Instance.PlayerProfileChanged += OnPlayerProfileChanged;
@@ -79,7 +81,8 @@ public sealed class PlayerMinerController : MonoBehaviour
 
     public bool CollectIncome(int minerIndex, int amount)
     {
-        return minerIndex >= 0 && minerIndex < miners.Length &&
+        return profile != null && profile.IsPresent &&
+            minerIndex >= 0 && minerIndex < miners.Length &&
             miners[minerIndex] != null && cameraBinding.AddMoney(amount);
     }
 
@@ -120,7 +123,86 @@ public sealed class PlayerMinerController : MonoBehaviour
                 miners[index].ConfigureOwner(
                     this,
                     index,
-                    PlayerDataManager.Instance.GetMinerLevel(profile.PlayerNumber, index));
+                    profile.IsPresent
+                        ? PlayerDataManager.Instance.GetMinerLevel(profile.PlayerNumber, index)
+                        : 0);
+            }
+        }
+    }
+
+    private void FillUnassignedMiners()
+    {
+        if (cameraBinding.BaseSpawnPoint == null)
+        {
+            Debug.LogWarning($"Player {profile.PlayerNumber + 1} has no base spawn; miner slots could not be auto-assigned.", this);
+            return;
+        }
+
+        var assignedMiners = new System.Collections.Generic.HashSet<MinerProducer>();
+        foreach (var controller in FindObjectsByType<PlayerMinerController>(FindObjectsSortMode.None))
+        {
+            if (controller.miners == null)
+            {
+                continue;
+            }
+
+            foreach (var assignedMiner in controller.miners)
+            {
+                if (assignedMiner != null)
+                {
+                    assignedMiners.Add(assignedMiner);
+                }
+            }
+        }
+
+        var candidates = FindObjectsByType<MinerProducer>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        for (var slot = 0; slot < miners.Length; slot++)
+        {
+            if (miners[slot] != null)
+            {
+                continue;
+            }
+
+            MinerProducer nearestMiner = null;
+            var nearestDistance = float.MaxValue;
+            foreach (var candidate in candidates)
+            {
+                if (candidate == null || assignedMiners.Contains(candidate))
+                {
+                    continue;
+                }
+
+                var distance = (candidate.transform.position - cameraBinding.BaseSpawnPoint.position).sqrMagnitude;
+                if (distance < nearestDistance)
+                {
+                    nearestMiner = candidate;
+                    nearestDistance = distance;
+                }
+            }
+
+            if (nearestMiner == null)
+            {
+                Debug.LogWarning($"No unassigned MinerProducer remains for player {profile.PlayerNumber + 1}, slot {slot + 1}.", this);
+                break;
+            }
+
+            miners[slot] = nearestMiner;
+            assignedMiners.Add(nearestMiner);
+        }
+    }
+
+    private void DisableAssignedMiners()
+    {
+        if (miners == null)
+        {
+            return;
+        }
+
+        foreach (var miner in miners)
+        {
+            if (miner != null)
+            {
+                miner.SetLevel(0);
             }
         }
     }
@@ -263,6 +345,14 @@ public sealed class PlayerMinerController : MonoBehaviour
 
     private void RefreshInterface()
     {
+        if (!profile.IsPresent)
+        {
+            selectedMinerIndex = -1;
+            purchasePanel.gameObject.SetActive(false);
+            detailsPanel.gameObject.SetActive(false);
+            return;
+        }
+
         var nextIndex = FindNextUnownedMiner();
         if (nextIndex < 0)
         {

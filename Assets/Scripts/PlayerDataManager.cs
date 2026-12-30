@@ -13,17 +13,24 @@ public sealed class PlayerDataManager : MonoBehaviour
     private const int StartingGold = 200;
     private static readonly string[] CameraNames =
     {
+        "Main Camera(1)",
+        "Main Camera (2)",
+        "Camera(3)",
+        "Camera (4)"
+    };
+    private static readonly string[] BaseSpawnNames =
+    {
+        "Spawn",
+        "Spawn (3)",
+        "Spawn (2)",
+        "Spawn (1)"
+    };
+    private static readonly string[] PreviousDefaultCameraNames =
+    {
         "Camera(3)",
         "Camera (4)",
         "Main Camera(1)",
         "Main Camera (2)"
-    };
-    private static readonly string[] BaseSpawnNames =
-    {
-        "Spawn (2)",
-        "Spawn (1)",
-        "Spawn",
-        "Spawn (3)"
     };
 
     public static PlayerDataManager Instance { get; private set; }
@@ -56,7 +63,11 @@ public sealed class PlayerDataManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
         LoadProfiles();
         SceneManager.sceneLoaded += OnSceneLoaded;
-        BindCameras(SceneManager.GetActiveScene());
+        var activeScene = SceneManager.GetActiveScene();
+        if (activeScene.IsValid() && activeScene.isLoaded)
+        {
+            BindCameras(activeScene);
+        }
     }
 
     private void OnDestroy()
@@ -79,6 +90,27 @@ public sealed class PlayerDataManager : MonoBehaviour
     {
         ValidatePlayerNumber(playerNumber);
         return players[playerNumber];
+    }
+
+    public void SetPlayerPresent(int playerNumber, bool isPresent)
+    {
+        ValidatePlayerNumber(playerNumber);
+        if (players[playerNumber].IsPresent == isPresent)
+        {
+            return;
+        }
+
+        players[playerNumber].SetPresent(isPresent);
+        NotifyChanged(playerNumber);
+    }
+
+    public void SetSinglePlayerPresent(int playerNumber)
+    {
+        ValidatePlayerNumber(playerNumber);
+        for (var index = 0; index < players.Length; index++)
+        {
+            SetPlayerPresent(index, index == playerNumber);
+        }
     }
 
     public bool SetNation(int playerNumber, string nation)
@@ -276,6 +308,11 @@ public sealed class PlayerDataManager : MonoBehaviour
             var saved = savedData != null && savedData.players != null && index < savedData.players.Length
                 ? savedData.players[index]
                 : null;
+
+            if (saved != null && saved.CameraName == PreviousDefaultCameraNames[index])
+            {
+                saved.SetCamera(CameraNames[index], BaseSpawnNames[index]);
+            }
 
             players[index] = saved ?? new PlayerProfileData(index, "Не выбрана", CameraNames[index], BaseSpawnNames[index], StartingGold, 0);
             players[index].SetNation(players[index].Nation);

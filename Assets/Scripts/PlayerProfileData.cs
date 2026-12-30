@@ -12,6 +12,7 @@ public sealed class PlayerProfileData
     [SerializeField] private int units;
     [SerializeField] private int[] minerLevels;
     [SerializeField] private bool minerProgressInitialized;
+    [NonSerialized] private bool isPresent;
 
     public int PlayerNumber => playerNumber;
     public string Nation => nation;
@@ -20,6 +21,7 @@ public sealed class PlayerProfileData
     public int Money => money;
     public int Units => units;
     public int MaximumUnits => PlayerDataManager.MaximumUnits;
+    public bool IsPresent => isPresent;
 
     internal PlayerProfileData(int playerNumber, string nation, string cameraName, string baseSpawnName, int money, int units)
     {
@@ -50,6 +52,11 @@ public sealed class PlayerProfileData
     internal void SetUnits(int value)
     {
         units = Mathf.Clamp(value, 0, MaximumUnits);
+    }
+
+    internal void SetPresent(bool value)
+    {
+        isPresent = value;
     }
 
     internal void ResetGameProgress(int startingGold)

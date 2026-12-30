@@ -16,7 +16,19 @@ public sealed class MainMenuController : MonoBehaviour
     private Canvas canvas;
     private GameObject settingsPanel;
     private GameObject messagePanel;
+    private GameObject lanPanel;
+    private InputField hostAddressInput;
     private Text messageText;
+    private Text lanStatusText;
+    private LanNetworkSession lanNetworkSession;
+
+    private void OnDestroy()
+    {
+        if (lanNetworkSession != null)
+        {
+            lanNetworkSession.StatusChanged -= OnLanStatusChanged;
+        }
+    }
 
     private void Start()
     {
@@ -78,6 +90,7 @@ public sealed class MainMenuController : MonoBehaviour
         CreateText("Version", "MILITARY WAVES  •  FIELD COMMAND", canvas.transform, new Vector2(38, -790), new Vector2(420, 32), 13, FontStyle.Normal, TextAnchor.MiddleLeft, new Color(0.58f, 0.65f, 0.68f, 1f));
         CreateSettingsPanel();
         CreateMessagePanel();
+        CreateLanPanel();
     }
 
     private void OnMenuButton(int buttonIndex)
@@ -85,10 +98,12 @@ public sealed class MainMenuController : MonoBehaviour
         switch (buttonIndex)
         {
             case 0:
+                LanNetworkSession.Instance?.Shutdown();
+                PlayerDataManager.Instance?.SetSinglePlayerPresent(0);
                 SceneManager.LoadScene(GameSceneName);
                 break;
             case 1:
-                ShowMessage("Сетевая игра пока недоступна.");
+                lanPanel.SetActive(true);
                 break;
             case 2:
                 settingsPanel.SetActive(true);
@@ -96,6 +111,72 @@ public sealed class MainMenuController : MonoBehaviour
             case 3:
                 Application.Quit();
                 break;
+        }
+    }
+
+    private void CreateLanPanel()
+    {
+        lanPanel = CreatePanel("LAN Panel", canvas.transform, Vector2.zero, new Vector2(560, 540), PanelColor, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero).gameObject;
+        lanPanel.GetComponent<Image>().raycastTarget = true;
+        CreateText("LAN Title", "Сетевая игра по локальной сети", lanPanel.transform, new Vector2(28, -24), new Vector2(500, 60), 30, FontStyle.Bold, TextAnchor.MiddleCenter);
+        CreateText("Host Address Label", "IPv4-адрес хоста", lanPanel.transform, new Vector2(40, -100), new Vector2(460, 32), 19, FontStyle.Normal, TextAnchor.MiddleLeft);
+
+        var inputObject = new GameObject("Host IPv4 Input", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(InputField));
+        inputObject.transform.SetParent(lanPanel.transform, false);
+        var inputRect = inputObject.GetComponent<RectTransform>();
+        SetRect(inputRect, new Vector2(40, -136), new Vector2(480, 54), new Vector2(0, 1), new Vector2(0, 1));
+        var inputImage = inputObject.GetComponent<Image>();
+        inputImage.color = ButtonColor;
+        hostAddressInput = inputObject.GetComponent<InputField>();
+        hostAddressInput.targetGraphic = inputImage;
+        hostAddressInput.lineType = InputField.LineType.SingleLine;
+        hostAddressInput.contentType = InputField.ContentType.Standard;
+
+        var inputText = CreateText("Host IPv4 Text", string.Empty, inputObject.transform, new Vector2(12, -4), new Vector2(456, 46), 21, FontStyle.Normal, TextAnchor.MiddleLeft);
+        inputText.raycastTarget = true;
+        hostAddressInput.textComponent = inputText;
+        var placeholder = CreateText("Host IPv4 Placeholder", "Например, 192.168.1.10", inputObject.transform, new Vector2(12, -4), new Vector2(456, 46), 19, FontStyle.Italic, TextAnchor.MiddleLeft, new Color(0.65f, 0.7f, 0.72f, 1f));
+        hostAddressInput.placeholder = placeholder;
+        hostAddressInput.text = "127.0.0.1";
+
+        lanStatusText = CreateText("LAN Status", string.Empty, lanPanel.transform, new Vector2(40, -202), new Vector2(480, 44), 16, FontStyle.Normal, TextAnchor.MiddleCenter);
+        CreateButton("Запустить Host", lanPanel.transform, new Vector2(40, -258), OnStartHost);
+        CreateButton("Подключиться", lanPanel.transform, new Vector2(40, -338), OnJoinHost);
+        CreateButton("Назад", lanPanel.transform, new Vector2(40, -418), () => lanPanel.SetActive(false));
+        lanPanel.SetActive(false);
+    }
+
+    private void OnStartHost()
+    {
+        var session = GetLanNetworkSession();
+        if (session.StartHost() && !session.LoadGameSceneAsHost())
+        {
+            session.Shutdown();
+            lanStatusText.text = "Host запущен, но сцену загрузить не удалось.";
+        }
+    }
+
+    private void OnJoinHost()
+    {
+        GetLanNetworkSession().StartClient(hostAddressInput.text.Trim());
+    }
+
+    private LanNetworkSession GetLanNetworkSession()
+    {
+        if (lanNetworkSession == null)
+        {
+            lanNetworkSession = LanNetworkSession.CreateOrGet();
+            lanNetworkSession.StatusChanged += OnLanStatusChanged;
+        }
+
+        return lanNetworkSession;
+    }
+
+    private void OnLanStatusChanged(string status)
+    {
+        if (lanStatusText != null)
+        {
+            lanStatusText.text = status;
         }
     }
 

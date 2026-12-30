@@ -3315,7 +3315,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack (4)
+      value: Oil Pumpjack (44)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4652,7 +4652,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack (4)
+      value: Oil Pumpjack (42)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
@@ -6984,7 +6984,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack (1)
+      value: Oil Pumpjack (13)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
@@ -13394,7 +13394,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack (6)
+      value: Oil Pumpjack (62)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
@@ -14165,7 +14165,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack (4)
+      value: Oil Pumpjack (43)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
@@ -17023,7 +17023,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack (6)
+      value: Oil Pumpjack (64)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
@@ -17144,7 +17144,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack (2)
+      value: Oil Pumpjack (23)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
@@ -17675,7 +17675,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack (3)
+      value: Oil Pumpjack (34)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
@@ -18336,7 +18336,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack (5)
+      value: Oil Pumpjack (53)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
@@ -20030,7 +20030,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack (5)
+      value: Oil Pumpjack (54)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
@@ -22818,7 +22818,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack (2)
+      value: Oil Pumpjack (24)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
@@ -34180,7 +34180,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack (1)
+      value: Oil Pumpjack (14)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
@@ -34591,7 +34591,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack (1)
+      value: Oil Pumpjack (12)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
@@ -35817,7 +35817,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack (6)
+      value: Oil Pumpjack (63)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
@@ -36162,7 +36162,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack (3)
+      value: Oil Pumpjack (33)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
@@ -41406,7 +41406,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack (5)
+      value: Oil Pumpjack (52)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
@@ -44585,7 +44585,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack (3)
+      value: Oil Pumpjack (32)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
@@ -45303,12 +45303,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMinerController
   miners:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 509765609}
+  - {fileID: 1193567713}
+  - {fileID: 1823979009}
+  - {fileID: 1964455927}
+  - {fileID: 1798374748}
+  - {fileID: 1532540055}
   sellRefundRatio: 0.5
 --- !u!114 &1888001002
 MonoBehaviour:
@@ -45323,12 +45323,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMinerController
   miners:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 1474143176}
+  - {fileID: 1053471615}
+  - {fileID: 1457264411}
+  - {fileID: 1849480305}
+  - {fileID: 1250098232}
+  - {fileID: 1455057838}
   sellRefundRatio: 0.5
 --- !u!114 &1888001003
 MonoBehaviour:
@@ -45363,12 +45363,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMinerController
   miners:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 1502125454}
+  - {fileID: 1964158842}
+  - {fileID: 1859975757}
+  - {fileID: 1089206879}
+  - {fileID: 1727585161}
+  - {fileID: 681490580}
   sellRefundRatio: 0.5
 --- !u!114 &1888002001
 MonoBehaviour:
@@ -46830,7 +46830,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8128668236925612103, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_Name
-      value: Oil Pumpjack (2)
+      value: Oil Pumpjack (22)
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: f09b8667a2e27c5459e439310ded6b45, type: 3}
       propertyPath: m_LocalPosition.x
