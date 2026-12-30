@@ -10,6 +10,8 @@ public sealed class PlayerProfileData
     [SerializeField] private string baseSpawnName;
     [SerializeField] private int money;
     [SerializeField] private int units;
+    [SerializeField] private int[] minerLevels;
+    [SerializeField] private bool minerProgressInitialized;
 
     public int PlayerNumber => playerNumber;
     public string Nation => nation;
@@ -48,6 +50,47 @@ public sealed class PlayerProfileData
     internal void SetUnits(int value)
     {
         units = Mathf.Clamp(value, 0, MaximumUnits);
+    }
+
+    internal void ResetGameProgress(int startingGold)
+    {
+        SetMoney(startingGold);
+        SetUnits(0);
+        minerLevels = new int[PlayerDataManager.MaximumMiners];
+        minerLevels[0] = 1;
+        minerProgressInitialized = true;
+    }
+
+    internal int GetMinerLevel(int minerIndex)
+    {
+        return minerLevels[minerIndex];
+    }
+
+    internal void SetMinerLevel(int minerIndex, int level)
+    {
+        minerLevels[minerIndex] = Mathf.Clamp(level, 0, PlayerDataManager.MaximumMinerLevel);
+        minerProgressInitialized = true;
+    }
+
+    internal void EnsureMinerProgress()
+    {
+        var savedLevels = minerLevels;
+        minerLevels = new int[PlayerDataManager.MaximumMiners];
+        if (savedLevels != null)
+        {
+            Array.Copy(savedLevels, minerLevels, Mathf.Min(savedLevels.Length, minerLevels.Length));
+        }
+
+        if (!minerProgressInitialized)
+        {
+            minerLevels[0] = 1;
+            minerProgressInitialized = true;
+        }
+
+        for (var index = 0; index < minerLevels.Length; index++)
+        {
+            minerLevels[index] = Mathf.Clamp(minerLevels[index], 0, PlayerDataManager.MaximumMinerLevel);
+        }
     }
 }
 
