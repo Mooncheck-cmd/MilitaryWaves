@@ -1,0 +1,11 @@
+Model Information:
+* title:	Sturmgeschütz III Ausf. D
+* source:	https://sketchfab.com/3d-models/sturmgeschutz-iii-ausf-d-135749dbd7ec4e9ab1a80888cf509ba6
+* author:	Jesper Landin (https://sketchfab.com/JesperLandin)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Sturmgeschütz III Ausf. D" (https://sketchfab.com/3d-models/sturmgeschutz-iii-ausf-d-135749dbd7ec4e9ab1a80888cf509ba6) by Jesper Landin (https://sketchfab.com/JesperLandin) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

@@ -1,0 +1,8 @@
+Model Information:
+* title:	ISU-152
+* source:	https://sketchfab.com/3d-models/isu-152-bcfb1b5db2114efaabf01e05effe9fc4
+* author:	DimLis (https://sketchfab.com/DimLis)
+
+Model License:
+* license type:	SKETCHFAB Standard (https://sketchfab.com/licenses)
+* requirements:	Under basic restrictions, use worldwide, on all types of media, commercially or not, and in all types of derivative works

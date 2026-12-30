@@ -1,0 +1,122 @@
+fileFormatVersion: 2
+guid: 08f10afeadb1c4845b4838e8cb268ebc
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 715df9372183c47e389bb6e19fbc3b52, type: 3}
+  editorImportSettings:
+    generateSecondaryUVSet: 0
+  importSettings:
+    nodeNameMethod: 1
+    animationMethod: 2
+    generateMipMaps: 1
+    texturesReadable: 0
+    defaultMinFilterMode: 9729
+    defaultMagFilterMode: 9729
+    anisotropicFilterLevel: 1
+  instantiationSettings:
+    mask: -1
+    layer: 0
+    skinUpdateWhenOffscreen: 1
+    lightIntensityFactor: 1
+    sceneObjectCreation: 2
+  assetDependencies:
+  - type: 0
+    originalUri: Assets\Import\Sbornaya-pack\scene.bin
+    assetPath: Assets\Import\Sbornaya-pack\scene.bin
+  - type: 1
+    originalUri: Assets\Import\Sbornaya-pack\textures\Centurion_MK8-1_baseColor.png
+    assetPath: Assets\Import\Sbornaya-pack\textures\Centurion_MK8-1_baseColor.png
+  - type: 1
+    originalUri: Assets\Import\Sbornaya-pack\textures\Centurion_MK8-2_baseColor.png
+    assetPath: Assets\Import\Sbornaya-pack\textures\Centurion_MK8-2_baseColor.png
+  - type: 1
+    originalUri: Assets\Import\Sbornaya-pack\textures\EE-9.001_baseColor.png
+    assetPath: Assets\Import\Sbornaya-pack\textures\EE-9.001_baseColor.png
+  - type: 1
+    originalUri: Assets\Import\Sbornaya-pack\textures\Leopard1A4_Hull_baseColor.png
+    assetPath: Assets\Import\Sbornaya-pack\textures\Leopard1A4_Hull_baseColor.png
+  - type: 1
+    originalUri: Assets\Import\Sbornaya-pack\textures\Leopard1A4_Turret_DULL_baseColor.png
+    assetPath: Assets\Import\Sbornaya-pack\textures\Leopard1A4_Turret_DULL_baseColor.png
+  - type: 1
+    originalUri: Assets\Import\Sbornaya-pack\textures\M1_A1_Abrams_Hull_baseColor.png
+    assetPath: Assets\Import\Sbornaya-pack\textures\M1_A1_Abrams_Hull_baseColor.png
+  - type: 1
+    originalUri: Assets\Import\Sbornaya-pack\textures\M1_A1_Abrams_Turret_DULL_baseColor.png
+    assetPath: Assets\Import\Sbornaya-pack\textures\M1_A1_Abrams_Turret_DULL_baseColor.png
+  - type: 1
+    originalUri: Assets\Import\Sbornaya-pack\textures\m-48_hull.001_baseColor.png
+    assetPath: Assets\Import\Sbornaya-pack\textures\m-48_hull.001_baseColor.png
+  - type: 1
+    originalUri: Assets\Import\Sbornaya-pack\textures\m-48_turret.001_baseColor.png
+    assetPath: Assets\Import\Sbornaya-pack\textures\m-48_turret.001_baseColor.png
+  - type: 1
+    originalUri: Assets\Import\Sbornaya-pack\textures\m-48_hull_baseColor.png
+    assetPath: Assets\Import\Sbornaya-pack\textures\m-48_hull_baseColor.png
+  - type: 1
+    originalUri: Assets\Import\Sbornaya-pack\textures\m-48_turret_baseColor.png
+    assetPath: Assets\Import\Sbornaya-pack\textures\m-48_turret_baseColor.png
+  - type: 1
+    originalUri: Assets\Import\Sbornaya-pack\textures\M4A3E8_1_baseColor.png
+    assetPath: Assets\Import\Sbornaya-pack\textures\M4A3E8_1_baseColor.png
+  - type: 1
+    originalUri: Assets\Import\Sbornaya-pack\textures\M4A3E8_2_DULL_baseColor.png
+    assetPath: Assets\Import\Sbornaya-pack\textures\M4A3E8_2_DULL_baseColor.png
+  - type: 1
+    originalUri: Assets\Import\Sbornaya-pack\textures\bottom_baseColor.png
+    assetPath: Assets\Import\Sbornaya-pack\textures\bottom_baseColor.png
+  - type: 1
+    originalUri: Assets\Import\Sbornaya-pack\textures\m60_hull_baseColor.png
+    assetPath: Assets\Import\Sbornaya-pack\textures\m60_hull_baseColor.png
+  - type: 1
+    originalUri: Assets\Import\Sbornaya-pack\textures\m60_turret_baseColor.png
+    assetPath: Assets\Import\Sbornaya-pack\textures\m60_turret_baseColor.png
+  - type: 1
+    originalUri: Assets\Import\Sbornaya-pack\textures\pt-76_baseColor.png
+    assetPath: Assets\Import\Sbornaya-pack\textures\pt-76_baseColor.png
+  - type: 1
+    originalUri: Assets\Import\Sbornaya-pack\textures\m113_tracks_baseColor.png
+    assetPath: Assets\Import\Sbornaya-pack\textures\m113_tracks_baseColor.png
+  - type: 1
+    originalUri: Assets\Import\Sbornaya-pack\textures\T-34-85_1_baseColor.png
+    assetPath: Assets\Import\Sbornaya-pack\textures\T-34-85_1_baseColor.png
+  - type: 1
+    originalUri: Assets\Import\Sbornaya-pack\textures\T-34-85_2_baseColor.png
+    assetPath: Assets\Import\Sbornaya-pack\textures\T-34-85_2_baseColor.png
+  - type: 1
+    originalUri: Assets\Import\Sbornaya-pack\textures\t-55_hull_baseColor.png
+    assetPath: Assets\Import\Sbornaya-pack\textures\t-55_hull_baseColor.png
+  - type: 1
+    originalUri: Assets\Import\Sbornaya-pack\textures\t-55_turret_baseColor.png
+    assetPath: Assets\Import\Sbornaya-pack\textures\t-55_turret_baseColor.png
+  - type: 1
+    originalUri: Assets\Import\Sbornaya-pack\textures\T62_hull_baseColor.png
+    assetPath: Assets\Import\Sbornaya-pack\textures\T62_hull_baseColor.png
+  - type: 1
+    originalUri: Assets\Import\Sbornaya-pack\textures\T62_turret_baseColor.png
+    assetPath: Assets\Import\Sbornaya-pack\textures\T62_turret_baseColor.png
+  - type: 1
+    originalUri: Assets\Import\Sbornaya-pack\textures\T_72_Hull_baseColor.png
+    assetPath: Assets\Import\Sbornaya-pack\textures\T_72_Hull_baseColor.png
+  - type: 1
+    originalUri: Assets\Import\Sbornaya-pack\textures\T_72_Turret_DULL_baseColor.png
+    assetPath: Assets\Import\Sbornaya-pack\textures\T_72_Turret_DULL_baseColor.png
+  - type: 1
+    originalUri: Assets\Import\Sbornaya-pack\textures\T-80_baseColor.png
+    assetPath: Assets\Import\Sbornaya-pack\textures\T-80_baseColor.png
+  - type: 1
+    originalUri: Assets\Import\Sbornaya-pack\textures\T-90_baseColor.png
+    assetPath: Assets\Import\Sbornaya-pack\textures\T-90_baseColor.png
+  - type: 1
+    originalUri: Assets\Import\Sbornaya-pack\textures\Type99_baseColor.png
+    assetPath: Assets\Import\Sbornaya-pack\textures\Type99_baseColor.png
+  reportItems:
+  - type: 2
+    code: 20
+    messages:
+    - KHR_materials_specular

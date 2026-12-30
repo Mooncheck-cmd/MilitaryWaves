@@ -1,0 +1,8 @@
+Model Information:
+* title:	M110 howitzer
+* source:	https://sketchfab.com/3d-models/m110-howitzer-3a01027f36b34c5fad2d1b18c9efa4b6
+* author:	ardickasaretas (https://sketchfab.com/ardickasaretas)
+
+Model License:
+* license type:	SKETCHFAB Standard (https://sketchfab.com/licenses)
+* requirements:	Under basic restrictions, use worldwide, on all types of media, commercially or not, and in all types of derivative works

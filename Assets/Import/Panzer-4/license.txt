@@ -1,0 +1,11 @@
+Model Information:
+* title:	Panzer IV
+* source:	https://sketchfab.com/3d-models/panzer-iv-098195c920b645e3af7ae7a744caeda2
+* author:	Greg McKechnie (https://sketchfab.com/mckechniegreg6)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Panzer IV" (https://sketchfab.com/3d-models/panzer-iv-098195c920b645e3af7ae7a744caeda2) by Greg McKechnie (https://sketchfab.com/mckechniegreg6) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

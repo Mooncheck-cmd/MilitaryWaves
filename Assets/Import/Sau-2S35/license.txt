@@ -1,0 +1,8 @@
+Model Information:
+* title:	2S35 Koalitsiya-SV SPH – Russian Army (WARNO)
+* source:	https://sketchfab.com/3d-models/2s35-koalitsiya-sv-sph-russian-army-warno-37f3c75810e94be38cbbb7e821faf2bb
+* author:	rran81 (https://sketchfab.com/rran81)
+
+Model License:
+* license type:	SKETCHFAB Standard (https://sketchfab.com/licenses)
+* requirements:	Under basic restrictions, use worldwide, on all types of media, commercially or not, and in all types of derivative works

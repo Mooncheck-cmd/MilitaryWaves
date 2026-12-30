@@ -1,0 +1,8 @@
+Model Information:
+* title:	BTR-82A APC – Russian Army (WARNO mod)
+* source:	https://sketchfab.com/3d-models/btr-82a-apc-russian-army-warno-mod-b2ec233b1bf1420992ea92f1ec35e65e
+* author:	rran81 (https://sketchfab.com/rran81)
+
+Model License:
+* license type:	SKETCHFAB Standard (https://sketchfab.com/licenses)
+* requirements:	Under basic restrictions, use worldwide, on all types of media, commercially or not, and in all types of derivative works

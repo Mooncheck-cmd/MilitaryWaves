@@ -1,0 +1,8 @@
+Model Information:
+* title:	PzH 2000 SPH – Bundeswehr (WARNO mod)
+* source:	https://sketchfab.com/3d-models/pzh-2000-sph-bundeswehr-warno-mod-910a1257854b485dbc0fe5b88cd27ed2
+* author:	rran81 (https://sketchfab.com/rran81)
+
+Model License:
+* license type:	SKETCHFAB Standard (https://sketchfab.com/licenses)
+* requirements:	Under basic restrictions, use worldwide, on all types of media, commercially or not, and in all types of derivative works

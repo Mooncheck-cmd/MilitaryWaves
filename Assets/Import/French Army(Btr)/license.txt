@@ -1,0 +1,8 @@
+Model Information:
+* title:	VBMR Griffon VOA – French Army (WARNO mod)
+* source:	https://sketchfab.com/3d-models/vbmr-griffon-voa-french-army-warno-mod-7efd61c81374495bab5df2ef8c09be4e
+* author:	rran81 (https://sketchfab.com/rran81)
+
+Model License:
+* license type:	SKETCHFAB Standard (https://sketchfab.com/licenses)
+* requirements:	Under basic restrictions, use worldwide, on all types of media, commercially or not, and in all types of derivative works

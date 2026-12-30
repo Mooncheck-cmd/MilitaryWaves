@@ -1,0 +1,101 @@
+fileFormatVersion: 2
+guid: 3d415d78f1d31b340bb0cdc4400d6d0b
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 715df9372183c47e389bb6e19fbc3b52, type: 3}
+  editorImportSettings:
+    generateSecondaryUVSet: 0
+  importSettings:
+    nodeNameMethod: 1
+    animationMethod: 2
+    generateMipMaps: 1
+    texturesReadable: 0
+    defaultMinFilterMode: 9729
+    defaultMagFilterMode: 9729
+    anisotropicFilterLevel: 1
+  instantiationSettings:
+    mask: -1
+    layer: 0
+    skinUpdateWhenOffscreen: 1
+    lightIntensityFactor: 1
+    sceneObjectCreation: 2
+  assetDependencies:
+  - type: 0
+    originalUri: Assets\Import\Pzh-2000\scene.bin
+    assetPath: Assets\Import\Pzh-2000\scene.bin
+  - type: 1
+    originalUri: Assets\Import\Pzh-2000\textures\Pzh2000_Hull_baseColor.png
+    assetPath: Assets\Import\Pzh-2000\textures\Pzh2000_Hull_baseColor.png
+  - type: 1
+    originalUri: Assets\Import\Pzh-2000\textures\Pzh2000_Hull_metallicRoughness.png
+    assetPath: Assets\Import\Pzh-2000\textures\Pzh2000_Hull_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\Import\Pzh-2000\textures\Pzh2000_Hull_normal.png
+    assetPath: Assets\Import\Pzh-2000\textures\Pzh2000_Hull_normal.png
+  - type: 1
+    originalUri: Assets\Import\Pzh-2000\textures\Pzh2000_Side_baseColor.png
+    assetPath: Assets\Import\Pzh-2000\textures\Pzh2000_Side_baseColor.png
+  - type: 1
+    originalUri: Assets\Import\Pzh-2000\textures\Pzh2000_Side_metallicRoughness.png
+    assetPath: Assets\Import\Pzh-2000\textures\Pzh2000_Side_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\Import\Pzh-2000\textures\Pzh2000_Side_specularf0.png
+    assetPath: Assets\Import\Pzh-2000\textures\Pzh2000_Side_specularf0.png
+  - type: 1
+    originalUri: Assets\Import\Pzh-2000\textures\Gauche_baseColor.png
+    assetPath: Assets\Import\Pzh-2000\textures\Gauche_baseColor.png
+  - type: 1
+    originalUri: Assets\Import\Pzh-2000\textures\Gauche_metallicRoughness.png
+    assetPath: Assets\Import\Pzh-2000\textures\Gauche_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\Import\Pzh-2000\textures\Gauche_normal.png
+    assetPath: Assets\Import\Pzh-2000\textures\Gauche_normal.png
+  - type: 1
+    originalUri: Assets\Import\Pzh-2000\textures\Pzh2000_Wheels_baseColor.png
+    assetPath: Assets\Import\Pzh-2000\textures\Pzh2000_Wheels_baseColor.png
+  - type: 1
+    originalUri: Assets\Import\Pzh-2000\textures\Pzh2000_Wheels_metallicRoughness.png
+    assetPath: Assets\Import\Pzh-2000\textures\Pzh2000_Wheels_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\Import\Pzh-2000\textures\Pzh2000_Wheels_normal.png
+    assetPath: Assets\Import\Pzh-2000\textures\Pzh2000_Wheels_normal.png
+  - type: 1
+    originalUri: Assets\Import\Pzh-2000\textures\Pzh2000_Wheels_specularf0.png
+    assetPath: Assets\Import\Pzh-2000\textures\Pzh2000_Wheels_specularf0.png
+  - type: 1
+    originalUri: Assets\Import\Pzh-2000\textures\Pzh2000_Turret_baseColor.png
+    assetPath: Assets\Import\Pzh-2000\textures\Pzh2000_Turret_baseColor.png
+  - type: 1
+    originalUri: Assets\Import\Pzh-2000\textures\Pzh2000_Turret_metallicRoughness.png
+    assetPath: Assets\Import\Pzh-2000\textures\Pzh2000_Turret_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\Import\Pzh-2000\textures\Pzh2000_Turret_normal.png
+    assetPath: Assets\Import\Pzh-2000\textures\Pzh2000_Turret_normal.png
+  - type: 1
+    originalUri: Assets\Import\Pzh-2000\textures\Pzh2000_Props_baseColor.png
+    assetPath: Assets\Import\Pzh-2000\textures\Pzh2000_Props_baseColor.png
+  - type: 1
+    originalUri: Assets\Import\Pzh-2000\textures\Pzh2000_Props_metallicRoughness.png
+    assetPath: Assets\Import\Pzh-2000\textures\Pzh2000_Props_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\Import\Pzh-2000\textures\Pzh2000_Props_normal.png
+    assetPath: Assets\Import\Pzh-2000\textures\Pzh2000_Props_normal.png
+  - type: 1
+    originalUri: Assets\Import\Pzh-2000\textures\Pzh2000_Cannon_baseColor.png
+    assetPath: Assets\Import\Pzh-2000\textures\Pzh2000_Cannon_baseColor.png
+  - type: 1
+    originalUri: Assets\Import\Pzh-2000\textures\Pzh2000_Cannon_metallicRoughness.png
+    assetPath: Assets\Import\Pzh-2000\textures\Pzh2000_Cannon_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\Import\Pzh-2000\textures\Pzh2000_Cannon_normal.png
+    assetPath: Assets\Import\Pzh-2000\textures\Pzh2000_Cannon_normal.png
+  reportItems:
+  - type: 2
+    code: 20
+    messages:
+    - KHR_materials_specular
