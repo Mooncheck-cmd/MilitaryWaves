@@ -33,6 +33,7 @@ internal static class RepairMenuTankReferences
 
         var paths = new[]
         {
+            "Assets/Import/Is-2/tank/scene.gltf",
             "Assets/Import/Stug-3/scene.gltf",
             "Assets/Import/Sau-2S35/scene.gltf",
             "Assets/Import/Panzer-4/scene.gltf",

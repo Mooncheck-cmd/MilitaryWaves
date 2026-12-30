@@ -7843,7 +7843,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2774220344278030320, guid: 3bdd07b872351b14f99508da52c62068, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.9
+      value: -0.96
       objectReference: {fileID: 0}
     - target: {fileID: 2774220344278030320, guid: 3bdd07b872351b14f99508da52c62068, type: 3}
       propertyPath: m_LocalPosition.z
@@ -7905,7 +7905,7 @@ MonoBehaviour:
   speed: 2.2
   startZ: 20
   endZ: -17
-  groundY: -0.9
+  groundY: -1.5
 --- !u!1 &1063405234
 GameObject:
   m_ObjectHideFlags: 0
@@ -13719,6 +13719,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuController
   additionalTankPrefabs:
+  - {fileID: -6689036041284674117, guid: 3bdd07b872351b14f99508da52c62068, type: 3}
   - {fileID: -6689036041284674117, guid: 080fc52a787787745b986e3ef7951eca, type: 3}
   - {fileID: -6689036041284674117, guid: f578b2a289853344caf633fc115f45ef, type: 3}
   - {fileID: -6689036041284674117, guid: 304551d82c5252343b0b966295b42958, type: 3}
