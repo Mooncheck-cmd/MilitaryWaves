@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [DisallowMultipleComponent]
-public sealed class M48A3PursuitAI : MonoBehaviour
+public sealed class M48A3PursuitAI : MonoBehaviour, IAttackTargetDamageReceiver
 {
     private const string HullMeshName = "M48A3_m-48_hull_0";
     private const float AttackRangeTolerance = 0.25f;
@@ -32,6 +32,10 @@ public sealed class M48A3PursuitAI : MonoBehaviour
     private TargetSelectionMode targetSelectionMode;
     [SerializeField, InspectorName("Назначенная цель")]
     private AttackTarget assignedTarget;
+    [SerializeField, InspectorName("Фракция")]
+    private CombatFaction combatFaction = CombatFaction.Neutral;
+    [SerializeField, InspectorName("Целевая фракция")]
+    private CombatFaction targetFactionFilter = CombatFaction.Any;
 
     [Header("Наведение")]
     [SerializeField, InspectorName("Поворачиваемая башня")]
@@ -77,6 +81,7 @@ public sealed class M48A3PursuitAI : MonoBehaviour
         ResolveHullMesh();
         MountTurretToHull();
         currentHealth = Mathf.Max(1f, maximumHealth);
+        EnsureAttackTarget();
 
         firingAudioSource = GetComponent<AudioSource>();
         if (firingAudioSource == null)
@@ -229,11 +234,36 @@ public sealed class M48A3PursuitAI : MonoBehaviour
 
     private bool IsValidTarget(AttackTarget target)
     {
-        return target != null &&
-            target.IsAlive &&
-            target.transform != transform &&
+        if (target == null || !target.IsAlive)
+        {
+            return false;
+        }
+
+        if ((targetFactionFilter != CombatFaction.Any && target.Faction != targetFactionFilter) ||
+            (combatFaction != CombatFaction.Neutral && target.Faction == combatFaction))
+        {
+            return false;
+        }
+
+        return target.transform != transform &&
             !target.transform.IsChildOf(transform) &&
             !transform.IsChildOf(target.transform);
+    }
+
+    private void EnsureAttackTarget()
+    {
+        if (combatFaction == CombatFaction.Neutral)
+        {
+            return;
+        }
+
+        var attackTarget = GetComponent<AttackTarget>();
+        if (attackTarget == null)
+        {
+            attackTarget = gameObject.AddComponent<AttackTarget>();
+        }
+
+        attackTarget.SetFaction(combatFaction);
     }
 
     private void RotateHullToward(Vector3 direction)

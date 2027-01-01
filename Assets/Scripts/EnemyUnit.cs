@@ -13,7 +13,7 @@ public enum EnemyClass
 }
 
 [DisallowMultipleComponent]
-public sealed class EnemyUnit : MonoBehaviour
+public sealed class EnemyUnit : MonoBehaviour, IAttackTargetDamageReceiver
 {
     private const float SplashDamageMultiplier = 0.35f;
     private const int MachineGunSampleRate = 22050;
@@ -48,16 +48,22 @@ public sealed class EnemyUnit : MonoBehaviour
     private float movementSpeed = 5f;
     [SerializeField, Min(0f), InspectorName("Остановка у точки")]
     private float movementStoppingDistance = 1f;
-    [SerializeField, InspectorName("Преследовать цель по всей карте"), Tooltip("Если включено, выбирает ближайшую живую AttackTarget по всей сцене, преследует её до дальности атаки и стреляет после наведения.")]
+    [SerializeField, InspectorName("Преследовать цель по всей карте"), Tooltip("Если включено, выбирает ближайшую живую AttackTarget подходящей фракции по всей сцене, преследует её до дальности атаки и стреляет после наведения.")]
     private bool pursueTargetAcrossMap;
-    [SerializeField, InspectorName("Направление корпуса (локально)"), Tooltip("Локальная ось корпуса, направленная к передней части машины. Для этой модели используется +X.")]
+    [SerializeField, InspectorName("Направление корпуса (локально)"), Tooltip("Локальная ось корпуса, направленная к передней части конкретной модели.")]
     private Vector3 movementLocalForward = Vector3.right;
+    [SerializeField, InspectorName("Фракция")]
+    private CombatFaction combatFaction = CombatFaction.Neutral;
+    [SerializeField, InspectorName("Целевая фракция")]
+    private CombatFaction targetFactionFilter = CombatFaction.Any;
 
     [Header("Звук мотопехоты")]
     [SerializeField, InspectorName("Звук очереди")]
     private AudioClip machineGunBurstClip;
     [SerializeField, Range(0f, 1f), InspectorName("Громкость")]
     private float machineGunVolume = 0.8f;
+    [SerializeField, InspectorName("Воспроизводить отдельными очередями")]
+    private bool machineGunUseDiscreteBursts;
 
     [Header("Звук среднего танка")]
     [SerializeField, InspectorName("Звук выстрела пушки")]
@@ -68,7 +74,9 @@ public sealed class EnemyUnit : MonoBehaviour
     [Header("Поворот к цели")]
     [SerializeField, InspectorName("Поворачиваемая часть")]
     private Transform rotatingPart;
-    [SerializeField, InspectorName("Направление ствола (локально)"), Tooltip("Локальная ось поворачиваемой части, направленная вдоль ствола. Для этой модели используется +X.")]
+    [SerializeField, InspectorName("Имя поворачиваемой части в дочерних объектах")]
+    private string rotatingPartName;
+    [SerializeField, InspectorName("Направление ствола (локально)"), Tooltip("Локальная ось поворачиваемой части, направленная вдоль ствола конкретной модели.")]
     private Vector3 localAimDirection = Vector3.right;
     [SerializeField, FormerlySerializedAs("aimPointZOffset"), InspectorName("Смещение точки прицеливания по Y"), Tooltip("Смещение по мировой оси Y, добавляемое к выбранной точке прицеливания.")]
     private float aimPointYOffset;
@@ -99,6 +107,24 @@ public sealed class EnemyUnit : MonoBehaviour
     private void Awake()
     {
         currentHealth = Mathf.Max(1f, maximumHealth);
+        EnsureAttackTarget();
+        if (rotatingPart == null && !string.IsNullOrWhiteSpace(rotatingPartName))
+        {
+            foreach (var child in GetComponentsInChildren<Transform>(true))
+            {
+                if (child.name == rotatingPartName)
+                {
+                    rotatingPart = child;
+                    break;
+                }
+            }
+
+            if (rotatingPart == null)
+            {
+                Debug.LogError($"Could not find rotating part '{rotatingPartName}' on {name}.", this);
+            }
+        }
+
         if (enemyClass == EnemyClass.MotorizedInfantry || enemyClass == EnemyClass.MediumTank)
         {
             firingAudioSource = GetComponent<AudioSource>();
@@ -205,6 +231,10 @@ public sealed class EnemyUnit : MonoBehaviour
             {
                 StopMachineGunAudio();
                 MoveTowardPosition(currentTarget.transform.position, attackRange, 0f);
+            }
+            else
+            {
+                RotateMovementHullToward(currentTarget.transform.position);
             }
         }
 
@@ -349,10 +379,32 @@ public sealed class EnemyUnit : MonoBehaviour
             return false;
         }
 
+        if ((targetFactionFilter != CombatFaction.Any && target.Faction != targetFactionFilter) ||
+            (combatFaction != CombatFaction.Neutral && target.Faction == combatFaction))
+        {
+            return false;
+        }
+
         var targetTransform = target.transform;
         return targetTransform != transform &&
             !targetTransform.IsChildOf(transform) &&
             !transform.IsChildOf(targetTransform);
+    }
+
+    private void EnsureAttackTarget()
+    {
+        if (combatFaction == CombatFaction.Neutral)
+        {
+            return;
+        }
+
+        var attackTarget = GetComponent<AttackTarget>();
+        if (attackTarget == null)
+        {
+            attackTarget = gameObject.AddComponent<AttackTarget>();
+        }
+
+        attackTarget.SetFaction(combatFaction);
     }
 
     private bool IsWithinAttackRange(AttackTarget target)
@@ -482,23 +534,12 @@ public sealed class EnemyUnit : MonoBehaviour
 
         var rotationTargetPosition = destinationPosition;
         rotationTargetPosition.z += rotationZOffset;
+        RotateMovementHullToward(rotationTargetPosition);
+
         var rotationDirection = Vector3.ProjectOnPlane(
             rotationTargetPosition - transform.position,
             Vector3.up);
         var currentForward = Vector3.ProjectOnPlane(
-            transform.TransformDirection(movementLocalForward),
-            Vector3.up);
-        if (currentForward.sqrMagnitude >= 0.0001f && rotationDirection.sqrMagnitude >= 0.0001f)
-        {
-            var yawDifference = Vector3.SignedAngle(currentForward, rotationDirection, Vector3.up);
-            var targetRotation = Quaternion.AngleAxis(yawDifference, Vector3.up) * transform.rotation;
-            transform.rotation = Quaternion.RotateTowards(
-                transform.rotation,
-                targetRotation,
-                rotationSpeedDegreesPerSecond * Time.deltaTime);
-        }
-
-        currentForward = Vector3.ProjectOnPlane(
             transform.TransformDirection(movementLocalForward),
             Vector3.up);
         if (currentForward.sqrMagnitude < 0.0001f ||
@@ -515,6 +556,25 @@ public sealed class EnemyUnit : MonoBehaviour
         {
             transform.position += movementDirection.normalized * movementDistance;
         }
+    }
+
+    private void RotateMovementHullToward(Vector3 targetPosition)
+    {
+        var direction = Vector3.ProjectOnPlane(targetPosition - transform.position, Vector3.up);
+        var currentForward = Vector3.ProjectOnPlane(
+            transform.TransformDirection(movementLocalForward),
+            Vector3.up);
+        if (direction.sqrMagnitude < 0.0001f || currentForward.sqrMagnitude < 0.0001f)
+        {
+            return;
+        }
+
+        var yawDifference = Vector3.SignedAngle(currentForward, direction, Vector3.up);
+        var targetRotation = Quaternion.AngleAxis(yawDifference, Vector3.up) * transform.rotation;
+        transform.rotation = Quaternion.RotateTowards(
+            transform.rotation,
+            targetRotation,
+            rotationSpeedDegreesPerSecond * Time.deltaTime);
     }
 
     private void RotateToward(Vector3 targetPosition)
@@ -565,8 +625,8 @@ public sealed class EnemyUnit : MonoBehaviour
                 else if (pursueTargetAcrossMap)
                 {
                     firingAudioSource.clip = machineGunBurstClip;
-                    firingAudioSource.loop = true;
                     firingAudioSource.volume = machineGunVolume;
+                    firingAudioSource.loop = !machineGunUseDiscreteBursts;
                     if (!firingAudioSource.isPlaying)
                     {
                         firingAudioSource.Play();
@@ -601,13 +661,16 @@ public sealed class EnemyUnit : MonoBehaviour
     {
         if (enemyClass != EnemyClass.MotorizedInfantry ||
             firingAudioSource == null ||
-            !firingAudioSource.loop ||
             firingAudioSource.clip != machineGunBurstClip)
         {
             return;
         }
 
-        firingAudioSource.Stop();
+        if (firingAudioSource.loop || machineGunUseDiscreteBursts)
+        {
+            firingAudioSource.Stop();
+        }
+
         firingAudioSource.clip = null;
         firingAudioSource.loop = false;
     }

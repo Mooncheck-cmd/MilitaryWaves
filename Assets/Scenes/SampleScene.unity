@@ -2219,7 +2219,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -6689036041284674117, guid: 524f55fe661028447bf55dd67a9212d5, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2774220344278030320, guid: 524f55fe661028447bf55dd67a9212d5, type: 3}
       propertyPath: m_LocalScale.x
@@ -2243,7 +2243,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2774220344278030320, guid: 524f55fe661028447bf55dd67a9212d5, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 59.888
+      value: 51.48
       objectReference: {fileID: 0}
     - target: {fileID: 2774220344278030320, guid: 524f55fe661028447bf55dd67a9212d5, type: 3}
       propertyPath: m_LocalRotation.w
@@ -2381,15 +2381,19 @@ MonoBehaviour:
   movementStoppingDistance: 1
   pursueTargetAcrossMap: 1
   movementLocalForward: {x: 1, y: 0, z: 0}
+  combatFaction: 1
+  targetFactionFilter: 2
   machineGunBurstClip: {fileID: 0}
   machineGunVolume: 0.15
+  machineGunUseDiscreteBursts: 0
   tankCannonShotClip: {fileID: 0}
   tankCannonShotVolume: 1
   rotatingPart: {fileID: 789285418}
+  rotatingPartName: 
   localAimDirection: {x: -1, y: 0, z: 0}
   aimPointYOffset: 0
   rotationSpeedDegreesPerSecond: 120
-  objectToDestroyOnDeath: {fileID: 1229148659}
+  objectToDestroyOnDeath: {fileID: 0}
 --- !u!1 &809944773
 GameObject:
   m_ObjectHideFlags: 0
@@ -3398,6 +3402,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackTarget
   maximumHealth: 1000
+  faction: 0
   objectToDestroyOnDeath: {fileID: 0}
 --- !u!1 &1242116056
 GameObject:
@@ -3522,6 +3527,78 @@ Transform:
   - {fileID: 251085730}
   m_Father: {fileID: 474472927}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1314393889
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -6689036041284674117, guid: 3ac5f5d363f4b8d4284db2490369a00f, type: 3}
+      propertyPath: m_Name
+      value: Btr(rueng)
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 3ac5f5d363f4b8d4284db2490369a00f, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.80201
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 3ac5f5d363f4b8d4284db2490369a00f, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.80201
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 3ac5f5d363f4b8d4284db2490369a00f, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.80201
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 3ac5f5d363f4b8d4284db2490369a00f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 21.92
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 3ac5f5d363f4b8d4284db2490369a00f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -16.07
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 3ac5f5d363f4b8d4284db2490369a00f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 112.76
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 3ac5f5d363f4b8d4284db2490369a00f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 3ac5f5d363f4b8d4284db2490369a00f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 3ac5f5d363f4b8d4284db2490369a00f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 3ac5f5d363f4b8d4284db2490369a00f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 3ac5f5d363f4b8d4284db2490369a00f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 3ac5f5d363f4b8d4284db2490369a00f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: 3ac5f5d363f4b8d4284db2490369a00f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: -6689036041284674117, guid: 3ac5f5d363f4b8d4284db2490369a00f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2138223345}
+  m_SourcePrefab: {fileID: -5645937942226959685, guid: 3ac5f5d363f4b8d4284db2490369a00f, type: 3}
 --- !u!1 &1336778937
 GameObject:
   m_ObjectHideFlags: 0
@@ -3964,7 +4041,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1830111973
 Transform:
   m_ObjectHideFlags: 0
@@ -3974,7 +4051,7 @@ Transform:
   m_GameObject: {fileID: 1830111972}
   serializedVersion: 2
   m_LocalRotation: {x: 1.0000001, y: -0, z: -0, w: 0.00000020861626}
-  m_LocalPosition: {x: -1.45, y: -16.1, z: 116.5}
+  m_LocalPosition: {x: -18.7, y: -16.1, z: 88.98}
   m_LocalScale: {x: 9.174507, y: 9.174507, z: 9.174507}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -4087,7 +4164,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1901150043
 Transform:
   m_ObjectHideFlags: 0
@@ -4097,7 +4174,7 @@ Transform:
   m_GameObject: {fileID: 1901150042}
   serializedVersion: 2
   m_LocalRotation: {x: 1.0000001, y: -0, z: -0, w: 0.00000020861626}
-  m_LocalPosition: {x: 6.26882, y: -16.07, z: 52.76}
+  m_LocalPosition: {x: 17.86, y: -16.07, z: 75.44}
   m_LocalScale: {x: 7.2237444, y: 7.2237444, z: 7.2237444}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -4338,8 +4415,10 @@ MonoBehaviour:
   attackIntervalSeconds: 2
   attackRange: 12
   movementSpeed: 5
-  targetSelectionMode: 2
-  assignedTarget: {fileID: 1229148664}
+  targetSelectionMode: 0
+  assignedTarget: {fileID: 0}
+  combatFaction: 1
+  targetFactionFilter: 2
   turret: {fileID: 55717782}
   hullMesh: {fileID: 1925283331}
   localAimDirection: {x: 0, y: 0, z: 1}
@@ -4368,8 +4447,10 @@ MonoBehaviour:
   attackIntervalSeconds: 2
   attackRange: 12
   movementSpeed: 5
-  targetSelectionMode: 2
-  assignedTarget: {fileID: 1229148664}
+  targetSelectionMode: 0
+  assignedTarget: {fileID: 0}
+  combatFaction: 1
+  targetFactionFilter: 2
   turret: {fileID: 167993265}
   hullMesh: {fileID: 616431160}
   localAimDirection: {x: 0, y: 0, z: 1}
@@ -4400,6 +4481,8 @@ MonoBehaviour:
   movementSpeed: 5
   targetSelectionMode: 2
   assignedTarget: {fileID: 1229148664}
+  combatFaction: 0
+  targetFactionFilter: 3
   turret: {fileID: 1265702669}
   hullMesh: {fileID: 474472927}
   localAimDirection: {x: 0, y: 0, z: 1}
@@ -4428,8 +4511,10 @@ MonoBehaviour:
   attackIntervalSeconds: 2
   attackRange: 12
   movementSpeed: 5
-  targetSelectionMode: 2
-  assignedTarget: {fileID: 1229148664}
+  targetSelectionMode: 0
+  assignedTarget: {fileID: 0}
+  combatFaction: 1
+  targetFactionFilter: 2
   turret: {fileID: 1367634327}
   hullMesh: {fileID: 626719742}
   localAimDirection: {x: 0, y: 0, z: 1}
@@ -4458,8 +4543,10 @@ MonoBehaviour:
   attackIntervalSeconds: 2
   attackRange: 12
   movementSpeed: 5
-  targetSelectionMode: 2
-  assignedTarget: {fileID: 1229148664}
+  targetSelectionMode: 0
+  assignedTarget: {fileID: 0}
+  combatFaction: 1
+  targetFactionFilter: 2
   turret: {fileID: 564942322}
   hullMesh: {fileID: 347955232}
   localAimDirection: {x: 0, y: 0, z: 1}
@@ -4758,8 +4845,10 @@ MonoBehaviour:
   attackIntervalSeconds: 2
   attackRange: 12
   movementSpeed: 5
-  targetSelectionMode: 2
-  assignedTarget: {fileID: 1229148664}
+  targetSelectionMode: 0
+  assignedTarget: {fileID: 0}
+  combatFaction: 1
+  targetFactionFilter: 2
   turret: {fileID: 926911683}
   hullMesh: {fileID: 1901150043}
   localAimDirection: {x: 0, y: 0, z: 1}
@@ -4771,6 +4860,49 @@ MonoBehaviour:
   cannonShotVolume: 1
   cannonShotSpatialBlend: 0
   objectToDestroyOnDeath: {fileID: 0}
+--- !u!114 &2138223345
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2138223346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6df0183022454cce9f660712dd08dada, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyUnit
+  enemyClass: 0
+  maximumHealth: 1000
+  attackIntervalSeconds: 2.1
+  damage: 30
+  attackRange: 100
+  tankSplashRadius: 3
+  artillerySplashRadius: 15
+  movementDestinations: []
+  movementRotationZOffset: 0
+  movementSpeed: 5
+  movementStoppingDistance: 1
+  pursueTargetAcrossMap: 1
+  movementLocalForward: {x: -1, y: 0, z: 0}
+  combatFaction: 2
+  targetFactionFilter: 1
+  machineGunBurstClip: {fileID: 8300000, guid: 9f5e1583919a43038548cff0227068f1, type: 3}
+  machineGunVolume: 0.5
+  machineGunUseDiscreteBursts: 1
+  tankCannonShotClip: {fileID: 0}
+  tankCannonShotVolume: 1
+  rotatingPart: {fileID: 0}
+  rotatingPartName: Tourelle_01_29
+  localAimDirection: {x: -1, y: 0, z: 0}
+  aimPointYOffset: 0
+  rotationSpeedDegreesPerSecond: 120
+  objectToDestroyOnDeath: {fileID: 0}
+--- !u!1 &2138223346 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -6689036041284674117, guid: 3ac5f5d363f4b8d4284db2490369a00f, type: 3}
+  m_PrefabInstance: {fileID: 1314393889}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -4791,3 +4923,4 @@ SceneRoots:
   - {fileID: 626719742}
   - {fileID: 347955232}
   - {fileID: 1901150043}
+  - {fileID: 1314393889}
