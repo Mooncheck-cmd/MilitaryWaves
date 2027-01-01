@@ -48,6 +48,8 @@ public sealed class EnemyUnit : MonoBehaviour
     private float movementSpeed = 5f;
     [SerializeField, Min(0f), InspectorName("Остановка у точки")]
     private float movementStoppingDistance = 1f;
+    [SerializeField, InspectorName("Преследовать цель по всей карте"), Tooltip("Если включено, выбирает ближайшую живую AttackTarget по всей сцене, преследует её до дальности атаки и стреляет после наведения.")]
+    private bool pursueTargetAcrossMap;
     [SerializeField, InspectorName("Направление корпуса (локально)"), Tooltip("Локальная ось корпуса, направленная к передней части машины. Для этой модели используется +X.")]
     private Vector3 movementLocalForward = Vector3.right;
 
@@ -85,6 +87,7 @@ public sealed class EnemyUnit : MonoBehaviour
     private AudioSource firingAudioSource;
     private bool ownsGeneratedMachineGunClip;
     private bool ownsGeneratedTankCannonShotClip;
+    private bool loggedFirstPursuitHit;
     private Transform selectedMovementDestination;
     private bool warnedAboutNoMovementDestinations;
 
@@ -106,12 +109,23 @@ public sealed class EnemyUnit : MonoBehaviour
 
             firingAudioSource.playOnAwake = false;
             firingAudioSource.spatialBlend = 1f;
+            if (enemyClass == EnemyClass.MotorizedInfantry)
+            {
+                firingAudioSource.spatialBlend = 0f;
+                firingAudioSource.minDistance = 12f;
+                firingAudioSource.maxDistance = 150f;
+                firingAudioSource.rolloffMode = AudioRolloffMode.Linear;
+            }
         }
 
         if (enemyClass == EnemyClass.MotorizedInfantry && machineGunBurstClip == null)
         {
-            machineGunBurstClip = CreateMachineGunBurst();
-            ownsGeneratedMachineGunClip = true;
+            machineGunBurstClip = Resources.Load<AudioClip>("Audio/MotoPexMachineGun");
+            if (machineGunBurstClip == null)
+            {
+                machineGunBurstClip = CreateMachineGunBurst();
+                ownsGeneratedMachineGunClip = true;
+            }
         }
 
         if (enemyClass == EnemyClass.MediumTank && tankCannonShotClip == null)
@@ -141,28 +155,14 @@ public sealed class EnemyUnit : MonoBehaviour
     private void Start()
     {
         nextAttackTime = Time.time + Mathf.Max(0.01f, attackIntervalSeconds);
-        SelectMovementDestination();
+        if (!pursueTargetAcrossMap)
+        {
+            SelectMovementDestination();
+        }
     }
 
     private void Update()
     {
-        if (selectedMovementDestination == null)
-        {
-            if (HasAnyMovementDestination())
-            {
-                SelectMovementDestination();
-            }
-        }
-        else if (!HasMovementDestination(selectedMovementDestination))
-        {
-            SelectMovementDestination();
-        }
-
-        if (selectedMovementDestination != null)
-        {
-            MoveTowardDestination();
-        }
-
         if (currentTarget != null && !currentTarget.IsAlive)
         {
             currentTarget = null;
@@ -171,18 +171,59 @@ public sealed class EnemyUnit : MonoBehaviour
 
         if (currentTarget == null && Time.time >= nextTargetScanTime)
         {
-            currentTarget = SelectTarget();
+            currentTarget = pursueTargetAcrossMap
+                ? SelectNearestTargetAcrossMap()
+                : SelectTarget();
             nextTargetScanTime = Time.time + 0.25f;
+        }
+
+        if (!pursueTargetAcrossMap)
+        {
+            if (selectedMovementDestination == null)
+            {
+                if (HasAnyMovementDestination())
+                {
+                    SelectMovementDestination();
+                }
+            }
+            else if (!HasMovementDestination(selectedMovementDestination))
+            {
+                SelectMovementDestination();
+            }
+
+            if (selectedMovementDestination != null)
+            {
+                MoveTowardDestination();
+            }
+        }
+        else if (currentTarget != null)
+        {
+            var targetDistance = Vector3.ProjectOnPlane(
+                currentTarget.transform.position - transform.position,
+                Vector3.up).magnitude;
+            if (targetDistance > attackRange)
+            {
+                StopMachineGunAudio();
+                MoveTowardPosition(currentTarget.transform.position, attackRange, 0f);
+            }
         }
 
         if (currentTarget == null)
         {
+            StopMachineGunAudio();
             return;
         }
 
         RotateToward(currentTarget.transform.position);
 
         if (!IsWithinAttackRange(currentTarget))
+        {
+            return;
+        }
+
+        if (pursueTargetAcrossMap &&
+            enemyClass != EnemyClass.MotorizedInfantry &&
+            !IsAimedAt(currentTarget.transform.position))
         {
             return;
         }
@@ -234,6 +275,30 @@ public sealed class EnemyUnit : MonoBehaviour
             default:
                 return null;
         }
+    }
+
+    private AttackTarget SelectNearestTargetAcrossMap()
+    {
+        var allTargets = FindObjectsByType<AttackTarget>();
+        AttackTarget nearestTarget = null;
+        var nearestDistanceSquared = float.MaxValue;
+
+        foreach (var target in allTargets)
+        {
+            if (!IsValidTarget(target))
+            {
+                continue;
+            }
+
+            var distanceSquared = (target.transform.position - transform.position).sqrMagnitude;
+            if (distanceSquared < nearestDistanceSquared)
+            {
+                nearestTarget = target;
+                nearestDistanceSquared = distanceSquared;
+            }
+        }
+
+        return nearestTarget;
     }
 
     private List<AttackTarget> FindTargetsInRange()
@@ -293,7 +358,11 @@ public sealed class EnemyUnit : MonoBehaviour
     private bool IsWithinAttackRange(AttackTarget target)
     {
         var attackRangeSquared = attackRange * attackRange;
-        return (target.transform.position - transform.position).sqrMagnitude <= attackRangeSquared;
+        var targetOffset = target.transform.position - transform.position;
+        var distanceSquared = pursueTargetAcrossMap
+            ? Vector3.ProjectOnPlane(targetOffset, Vector3.up).sqrMagnitude
+            : targetOffset.sqrMagnitude;
+        return distanceSquared <= attackRangeSquared;
     }
 
     private void SelectMovementDestination()
@@ -396,18 +465,23 @@ public sealed class EnemyUnit : MonoBehaviour
     private void MoveTowardDestination()
     {
         var destinationPosition = selectedMovementDestination.position;
+        MoveTowardPosition(destinationPosition, movementStoppingDistance, movementRotationZOffset);
+    }
+
+    private void MoveTowardPosition(Vector3 destinationPosition, float stoppingDistance, float rotationZOffset)
+    {
         var movementDirection = Vector3.ProjectOnPlane(
             destinationPosition - transform.position,
             Vector3.up);
         var distance = movementDirection.magnitude;
-        var stoppingDistance = Mathf.Max(0f, movementStoppingDistance);
+        stoppingDistance = Mathf.Max(0f, stoppingDistance);
         if (distance <= stoppingDistance)
         {
             return;
         }
 
         var rotationTargetPosition = destinationPosition;
-        rotationTargetPosition.z += movementRotationZOffset;
+        rotationTargetPosition.z += rotationZOffset;
         var rotationDirection = Vector3.ProjectOnPlane(
             rotationTargetPosition - transform.position,
             Vector3.up);
@@ -465,13 +539,53 @@ public sealed class EnemyUnit : MonoBehaviour
             rotationSpeedDegreesPerSecond * Time.deltaTime);
     }
 
+    private bool IsAimedAt(Vector3 targetPosition)
+    {
+        var part = rotatingPart != null ? rotatingPart : transform;
+        var aimPoint = targetPosition;
+        aimPoint.y += aimPointYOffset;
+        var targetDirection = Vector3.ProjectOnPlane(aimPoint - part.position, Vector3.up);
+        var currentAimDirection = Vector3.ProjectOnPlane(
+            part.TransformDirection(localAimDirection),
+            Vector3.up);
+        return targetDirection.sqrMagnitude >= 0.0001f &&
+            currentAimDirection.sqrMagnitude >= 0.0001f &&
+            Vector3.Angle(currentAimDirection, targetDirection) <= 5f;
+    }
+
     private void FireAt(AttackTarget target)
     {
         switch (enemyClass)
         {
             case EnemyClass.MotorizedInfantry:
-                firingAudioSource.PlayOneShot(machineGunBurstClip, machineGunVolume);
+                if (firingAudioSource == null || machineGunBurstClip == null)
+                {
+                    Debug.LogError($"Machine gun audio is not initialized on {name}.", this);
+                }
+                else if (pursueTargetAcrossMap)
+                {
+                    firingAudioSource.clip = machineGunBurstClip;
+                    firingAudioSource.loop = true;
+                    firingAudioSource.volume = machineGunVolume;
+                    if (!firingAudioSource.isPlaying)
+                    {
+                        firingAudioSource.Play();
+                    }
+                }
+                else
+                {
+                    firingAudioSource.PlayOneShot(machineGunBurstClip, machineGunVolume);
+                }
+
                 target.TakeDamage(damage);
+                if (pursueTargetAcrossMap && !loggedFirstPursuitHit)
+                {
+                    loggedFirstPursuitHit = true;
+                    Debug.Log(
+                        $"{name} hit {target.name} for {damage} damage. Remaining health: {target.CurrentHealth}.",
+                        this);
+                }
+
                 break;
             case EnemyClass.MediumTank:
                 firingAudioSource.PlayOneShot(tankCannonShotClip, tankCannonShotVolume);
@@ -481,6 +595,21 @@ public sealed class EnemyUnit : MonoBehaviour
                 FireWithSplash(target, artillerySplashRadius);
                 break;
         }
+    }
+
+    private void StopMachineGunAudio()
+    {
+        if (enemyClass != EnemyClass.MotorizedInfantry ||
+            firingAudioSource == null ||
+            !firingAudioSource.loop ||
+            firingAudioSource.clip != machineGunBurstClip)
+        {
+            return;
+        }
+
+        firingAudioSource.Stop();
+        firingAudioSource.clip = null;
+        firingAudioSource.loop = false;
     }
 
     private void FireWithSplash(AttackTarget directTarget, float splashRadius)
